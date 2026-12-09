@@ -1,0 +1,369 @@
+[gd_scene format=3 uid="uid://bk56r1qdjr06r"]
+
+[ext_resource type="Shader" uid="uid://dw5oumf7uirea" path="res://Shaders/water_toon.gdshader" id="1_48xlc"]
+[ext_resource type="Texture2D" uid="uid://up0ef218u2hv" path="res://regulartextures/lava2.jpg" id="2_1ehe0"]
+[ext_resource type="Script" uid="uid://bpwyli8551jos" path="res://Scripts/mainmenucamera.gd" id="3_1ehe0"]
+[ext_resource type="Texture2D" uid="uid://4hs3ko8o27ra" path="res://regulartextures/black.png" id="4_ce3w2"]
+[ext_resource type="Script" uid="uid://dvcl6egci3kla" path="res://Scripts/control.gd" id="5_cp0ys"]
+[ext_resource type="FontFile" uid="uid://ddiw58xgs8h86" path="res://fonts/ancient_geek/geek.ttf" id="5_n45e2"]
+[ext_resource type="FontFile" uid="uid://db6qujc63nr1c" path="res://fonts/dalek_pinpoint/DalekPinpointBold.ttf" id="6_opfnp"]
+[ext_resource type="PackedScene" uid="uid://bj4irgtmlvxmu" path="res://Scenes/loading_screen.tscn" id="8_yhxw7"]
+[ext_resource type="AudioStream" uid="uid://d1daiknwl3hr7" path="res://Music/Week 26 - Seaside ENDLESS WAVES.ogg" id="9_trj04"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_28flt"]
+sky_top_color = Color(0.50954294, 0.06927336, 0.6573111, 1)
+sky_horizon_color = Color(0.64895177, 0.4065101, 0.5231459, 1)
+ground_bottom_color = Color(0.65099174, 0.12149466, 0, 1)
+ground_horizon_color = Color(0.64895177, 0.4065101, 0.5231459, 1)
+
+[sub_resource type="Sky" id="Sky_ce3w2"]
+sky_material = SubResource("ProceduralSkyMaterial_28flt")
+
+[sub_resource type="Environment" id="Environment_1ehe0"]
+background_mode = 2
+sky = SubResource("Sky_ce3w2")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_n45e2"]
+render_priority = 0
+shader = ExtResource("1_48xlc")
+shader_parameter/surface_color = Color(0.2, 1, 0.8, 1)
+shader_parameter/depth_color = Color(0.08, 0.2, 0.4, 1)
+shader_parameter/foam_color = Color(0.9183095, 0.22172984, 0, 1)
+shader_parameter/depth_size = 12.0
+shader_parameter/surface_roughness = 0.05
+shader_parameter/foam_roughness = 0.05
+shader_parameter/wave_normal_texture = ExtResource("2_1ehe0")
+shader_parameter/wave_softness = 5.000000074506
+shader_parameter/wave_scale = Vector2(0.4, 0.15)
+shader_parameter/wave_layer_scale = Vector2(1.5, 1.5)
+shader_parameter/wave_highlight = 0.5
+shader_parameter/wave_velocity = Vector2(0.4, 0.4)
+shader_parameter/edge_foam_depth_size = 1.0
+shader_parameter/wave_foam_amount = 0.8
+shader_parameter/foam_start = 0.15
+shader_parameter/foam_end = 0.3
+shader_parameter/foam_exponent = 2.0
+shader_parameter/refraction_amount = 0.5
+shader_parameter/refraction_exponent = 0.5
+shader_parameter/displacement_amount = 0.3
+shader_parameter/diffuse_steps = 12.0
+shader_parameter/diffuse_smoothness = 0.2
+shader_parameter/specular_steps = 12.0
+shader_parameter/specular_smoothness = 0.2
+
+[sub_resource type="BoxMesh" id="BoxMesh_opfnp"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n45e2"]
+albedo_texture = ExtResource("4_ce3w2")
+
+[node name="MainMenu" type="Node3D" unique_id=1297162354]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1611641539]
+environment = SubResource("Environment_1ehe0")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1392453187]
+transform = Transform3D(2500, 0, 0, 0, 1, 0, 0, 0, 2500, 0, 0.49905682, 0)
+material_overlay = SubResource("ShaderMaterial_n45e2")
+mesh = SubResource("BoxMesh_opfnp")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1264889314]
+transform = Transform3D(1, 0, 0, 0, 0.9848077, -0.17364818, 0, 0.17364818, 0.9848077, 0, 10.630577, 0)
+fov = 120.0
+script = ExtResource("3_1ehe0")
+
+[node name="Platforms" type="Node3D" parent="." unique_id=660921192]
+
+[node name="CSGCylinder3D18" type="CSGCylinder3D" parent="Platforms" unique_id=293962132]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.767864, 0.7329712, -40.444153)
+material_overlay = SubResource("StandardMaterial3D_n45e2")
+radius = 4.9335938
+height = 3.4659424
+
+[node name="CSGCylinder3D17" type="CSGCylinder3D" parent="Platforms" unique_id=2056549307]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.708431, 0.7329712, -39.070843)
+material_overlay = SubResource("StandardMaterial3D_n45e2")
+radius = 4.9335938
+height = 3.4659424
+
+[node name="CSGCylinder3D16" type="CSGCylinder3D" parent="Platforms" unique_id=2015959536]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.708431, 0.7329712, 39.254753)
+material_overlay = SubResource("StandardMaterial3D_n45e2")
+radius = 4.9335938
+height = 3.4659424
+
+[node name="CSGCylinder3D15" type="CSGCylinder3D" parent="Platforms" unique_id=1038842760]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.446598, 0.7329712, 39.254753)
+material_overlay = SubResource("StandardMaterial3D_n45e2")
+radius = 4.9335938
+height = 3.4659424
+
+[node name="CSGCylinder3D14" type="CSGCylinder3D" parent="Platforms" unique_id=1183002739]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.27679, 0.7329712, -20.61274)
+material_overlay = SubResource("StandardMaterial3D_n45e2")
+radius = 4.9335938
+height = 3.4659424
+
+[node name="CSGCylinder3D13" type="CSGCylinder3D" parent="Platforms" unique_id=319332905]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.27679, 0.7329712, 20.164326)
+material_overlay = SubResource("StandardMaterial3D_n45e2")
+radius = 4.9335938
+height = 3.4659424
+
+[node name="CSGCylinder3D12" type="CSGCylinder3D" parent="Platforms" unique_id=807336078]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.192852, 0.7329712, 20.164326)
+material_overlay = SubResource("StandardMaterial3D_n45e2")
+radius = 4.9335938
+height = 3.4659424
+
+[node name="CSGCylinder3D11" type="CSGCylinder3D" parent="Platforms" unique_id=2104597654]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.658318, 0.7329712, -21.346664)
+material_overlay = SubResource("StandardMaterial3D_n45e2")
+radius = 4.9335938
+height = 3.4659424
+
+[node name="CSGCylinder3D10" type="CSGCylinder3D" parent="Platforms" unique_id=978086502]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.395288, 0.7329712, -19.845535)
+material_overlay = SubResource("StandardMaterial3D_n45e2")
+radius = 7.3203125
+height = 3.4659424
+
+[node name="CSGCylinder3D9" type="CSGCylinder3D" parent="Platforms" unique_id=1437838284]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.395288, 0.7329712, -19.845535)
+material_overlay = SubResource("StandardMaterial3D_n45e2")
+radius = 7.3203125
+height = 3.4659424
+
+[node name="CSGCylinder3D8" type="CSGCylinder3D" parent="Platforms" unique_id=1582755378]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.637632, 0.7329712, -19.845535)
+material_overlay = SubResource("StandardMaterial3D_n45e2")
+radius = 7.3203125
+height = 3.4659424
+
+[node name="CSGCylinder3D7" type="CSGCylinder3D" parent="Platforms" unique_id=1460068088]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.637632, 0.7329712, 19.311134)
+material_overlay = SubResource("StandardMaterial3D_n45e2")
+radius = 7.3203125
+height = 3.4659424
+
+[node name="CSGCylinder3D6" type="CSGCylinder3D" parent="Platforms" unique_id=228049845]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.489191, 0.7329712, 19.311134)
+material_overlay = SubResource("StandardMaterial3D_n45e2")
+radius = 7.3203125
+height = 3.4659424
+
+[node name="CSGCylinder3D5" type="CSGCylinder3D" parent="Platforms" unique_id=1595646722]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.664484, 0.7329712, 36.51998)
+material_overlay = SubResource("StandardMaterial3D_n45e2")
+radius = 8.962891
+height = 3.4659424
+
+[node name="CSGCylinder3D4" type="CSGCylinder3D" parent="Platforms" unique_id=1409626269]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.664484, 0.7329712, -31.241964)
+material_overlay = SubResource("StandardMaterial3D_n45e2")
+radius = 8.962891
+height = 3.4659424
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="Platforms" unique_id=1536138434]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.80659, 0.7329712, 0)
+material_overlay = SubResource("StandardMaterial3D_n45e2")
+radius = 8.962891
+height = 3.4659424
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="Platforms" unique_id=17671180]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.269342, 0.7329712, 0)
+material_overlay = SubResource("StandardMaterial3D_n45e2")
+radius = 8.962891
+height = 3.4659424
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="Platforms" unique_id=396205873]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7329712, 0)
+material_overlay = SubResource("StandardMaterial3D_n45e2")
+radius = 15.529785
+height = 3.4659424
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=10068918]
+transform = Transform3D(-0.8660254, -0.43301278, 0.24999999, 0.4897816, -0.835241, 0.24997288, 0.10056882, 0.33892828, 0.93542165, 0, 0, 0)
+light_color = Color(0.99999994, 0.27262422, 0.79065883, 1)
+shadow_enabled = true
+directional_shadow_max_distance = 250.0
+
+[node name="Control" type="Control" parent="." unique_id=1634007890 node_paths=PackedStringArray("Play", "Controls", "Exit", "ControlsList", "LoadingScreen", "MainMenuTheme")]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+script = ExtResource("5_cp0ys")
+Play = NodePath("Play")
+Controls = NodePath("Controls")
+Exit = NodePath("Exit")
+ControlsList = NodePath("ControlsList")
+LoadingScreen = NodePath("../LoadingScreen")
+MainMenuTheme = NodePath("../MainMenuTheme")
+
+[node name="Title" type="Label" parent="Control" unique_id=369501690]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -235.0
+offset_top = -227.0
+offset_right = 236.0
+offset_bottom = -45.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.23529412, 0.12156863, 1)
+theme_override_colors/font_shadow_color = Color(0.9122707, 3.1766297e-06, 6.738305e-07, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/line_spacing = -17
+theme_override_constants/outline_size = 20
+theme_override_fonts/font = ExtResource("5_n45e2")
+theme_override_font_sizes/font_size = 100
+text = "Inactive
+Volcano"
+horizontal_alignment = 1
+
+[node name="Play" type="Button" parent="Control" unique_id=1993359856]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -240.5
+offset_top = -28.0
+offset_right = 241.5
+offset_bottom = 27.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.84313726, 0, 0.1254902, 1)
+theme_override_colors/font_hover_color = Color(0.95, 0.95, 0.95, 1)
+theme_override_colors/font_outline_color = Color(0.7764706, 0, 0.72156864, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("6_opfnp")
+theme_override_font_sizes/font_size = 45
+text = "Play"
+icon_alignment = 1
+expand_icon = true
+
+[node name="Controls" type="Button" parent="Control" unique_id=1092139425]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -240.0
+offset_top = 42.0
+offset_right = 242.0
+offset_bottom = 97.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.84313726, 0.5529412, 0.1254902, 1)
+theme_override_colors/font_hover_color = Color(0.95, 0.95, 0.95, 1)
+theme_override_colors/font_outline_color = Color(0.7764706, 0, 0.72156864, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("6_opfnp")
+theme_override_font_sizes/font_size = 45
+text = "Controls"
+icon_alignment = 1
+expand_icon = true
+
+[node name="Exit" type="Button" parent="Control" unique_id=1668381860]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -239.0
+offset_top = 117.0
+offset_right = 243.0
+offset_bottom = 172.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.844113, 0, 0.12447383, 1)
+theme_override_colors/font_hover_color = Color(0.95, 0.95, 0.95, 1)
+theme_override_colors/font_outline_color = Color(0.7764706, 0, 0.72156864, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("6_opfnp")
+theme_override_font_sizes/font_size = 45
+text = "Exit"
+icon_alignment = 1
+expand_icon = true
+
+[node name="ControlsList" type="VBoxContainer" parent="Control" unique_id=292610726]
+visible = false
+layout_mode = 0
+offset_left = 16.0
+offset_top = 13.0
+offset_right = 338.0
+offset_bottom = 648.0
+theme_override_constants/separation = 20
+
+[node name="Label" type="Label" parent="Control/ControlsList" unique_id=1931656968]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.87058824, 0.2509804, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 13
+theme_override_fonts/font = ExtResource("6_opfnp")
+theme_override_font_sizes/font_size = 35
+text = "W - Go Forward"
+
+[node name="Label2" type="Label" parent="Control/ControlsList" unique_id=1525920344]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.87058824, 0.2509804, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 13
+theme_override_fonts/font = ExtResource("6_opfnp")
+theme_override_font_sizes/font_size = 35
+text = "S - Go Backward"
+
+[node name="Label3" type="Label" parent="Control/ControlsList" unique_id=1974589592]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.87058824, 0.2509804, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 13
+theme_override_fonts/font = ExtResource("6_opfnp")
+theme_override_font_sizes/font_size = 35
+text = "A - Strafe Left"
+
+[node name="Label4" type="Label" parent="Control/ControlsList" unique_id=609854500]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.87058824, 0.2509804, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 13
+theme_override_fonts/font = ExtResource("6_opfnp")
+theme_override_font_sizes/font_size = 35
+text = "D - Strafe Right"
+
+[node name="Label5" type="Label" parent="Control/ControlsList" unique_id=330172163]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.87058824, 0.2509804, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 13
+theme_override_fonts/font = ExtResource("6_opfnp")
+theme_override_font_sizes/font_size = 35
+text = "LMB -USE/SHOOT"
+
+[node name="Label6" type="Label" parent="Control/ControlsList" unique_id=1994284535]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.87058824, 0.2509804, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 13
+theme_override_fonts/font = ExtResource("6_opfnp")
+theme_override_font_sizes/font_size = 35
+text = "E - Pickup/Drop"
+
+[node name="LoadingScreen" parent="." unique_id=1998681843 instance=ExtResource("8_yhxw7")]
+visible = false
+
+[node name="MainMenuTheme" type="AudioStreamPlayer" parent="." unique_id=156222969]
+process_mode = 3
+stream = ExtResource("9_trj04")
+autoplay = true
+
+[connection signal="button_down" from="Control/Play" to="Control" method="_on_play_button_down"]
+[connection signal="button_down" from="Control/Controls" to="Control" method="_on_controls_button_down"]
+[connection signal="button_down" from="Control/Exit" to="Control" method="_on_exit_button_down"]

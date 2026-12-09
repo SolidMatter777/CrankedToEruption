@@ -1,0 +1,6 @@
+extends Camera3D
+
+
+
+func _process(delta: float) -> void:
+	rotate_y(deg_to_rad(0.2))

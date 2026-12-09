@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://cyrjdc2fnso52"]
+
+[ext_resource type="Script" uid="uid://cqwqaxpe8t5i0" path="res://Scripts/wrench.gd" id="1_7d1oe"]
+[ext_resource type="Texture2D" uid="uid://dkm0oypbwangd" path="res://regulartextures/purple.png" id="1_q8aie"]
+[ext_resource type="Script" uid="uid://co56esv0e300g" path="res://Scripts/wrench_purpose.gd" id="3_36t74"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sq80d"]
+size = Vector3(0.41928673, 0.38126755, 0.6426163)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q8aie"]
+albedo_texture = ExtResource("1_q8aie")
+
+[sub_resource type="BoxMesh" id="BoxMesh_52p2j"]
+size = Vector3(1, 1, 5.4179077)
+
+[node name="Wrench" type="RigidBody3D" unique_id=1563558276 node_paths=PackedStringArray("ItemPurposeComponent") groups=["Item"]]
+collision_layer = 4
+collision_mask = 2
+contact_monitor = true
+max_contacts_reported = 1
+script = ExtResource("1_7d1oe")
+ThrowMultiplier = 40.0
+ItemPurposeComponent = NodePath("ItemPurposeComponent")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=693811439]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0057764053, -0.0010051727, 0.025791168)
+shape = SubResource("BoxShape3D_sq80d")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2021990078]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, -0.01338806)
+material_overlay = SubResource("StandardMaterial3D_q8aie")
+mesh = SubResource("BoxMesh_52p2j")
+
+[node name="ItemPurposeComponent" type="Node3D" parent="." unique_id=1786171333 node_paths=PackedStringArray("Item")]
+script = ExtResource("3_36t74")
+Item = NodePath("..")
+metadata/_custom_type_script = "uid://gn460kscp3mv"

@@ -1,0 +1,378 @@
+[gd_scene format=3 uid="uid://b8qvhmlh5kcxv"]
+
+[ext_resource type="Script" uid="uid://7ducuihltabs" path="res://Scripts/inside_volcano_1.gd" id="1_1d752"]
+[ext_resource type="Shader" uid="uid://dw5oumf7uirea" path="res://Shaders/water_toon.gdshader" id="1_2u85d"]
+[ext_resource type="Texture2D" uid="uid://up0ef218u2hv" path="res://regulartextures/lava2.jpg" id="2_1d752"]
+[ext_resource type="Texture2D" uid="uid://bu6cquddenpmi" path="res://regulartextures/magma2.jpg" id="2_h3yu3"]
+[ext_resource type="Script" uid="uid://cmhc5t3ph404g" path="res://Scripts/lava.gd" id="2_pshnk"]
+[ext_resource type="Texture2D" uid="uid://dsrdahci22hfa" path="res://regulartextures/concrete2.jpg" id="3_3xhnt"]
+[ext_resource type="PackedScene" uid="uid://cnyqhkjqishxu" path="res://Scenes/player.tscn" id="4_h3yu3"]
+[ext_resource type="PackedScene" uid="uid://mvj7umo0fjjt" path="res://Scenes/pause_menu.tscn" id="8_mc4m0"]
+[ext_resource type="Texture2D" uid="uid://briyxwrfd3kmo" path="res://Crosshairs/crosshair-114.png" id="9_3k1oc"]
+[ext_resource type="AudioStream" uid="uid://neundqounq53" path="res://Music/Week 13 - Primordial Soup MELODY.ogg" id="10_pshnk"]
+[ext_resource type="PackedScene" uid="uid://cdxnvimt80m1u" path="res://Scenes/game_over_menu.tscn" id="13_ygdou"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h3yu3"]
+emission_enabled = true
+emission = Color(0.89411765, 0.27058825, 0.1254902, 1)
+emission_energy_multiplier = 16.0
+emission_on_uv2 = true
+emission_texture = ExtResource("2_1d752")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7ilg0"]
+render_priority = 0
+shader = ExtResource("1_2u85d")
+shader_parameter/surface_color = Color(0.2, 1, 0.8, 1)
+shader_parameter/depth_color = Color(0.08, 0.2, 0.4, 1)
+shader_parameter/foam_color = Color(0.65917194, 0.24485132, 0.08964542, 1)
+shader_parameter/depth_size = 12.0
+shader_parameter/surface_roughness = 0.05
+shader_parameter/foam_roughness = 0.05
+shader_parameter/wave_normal_texture = ExtResource("2_h3yu3")
+shader_parameter/wave_softness = 1.0000000149012
+shader_parameter/wave_scale = Vector2(0.2, 0.2)
+shader_parameter/wave_layer_scale = Vector2(1.5, 1.5)
+shader_parameter/wave_highlight = 0.5
+shader_parameter/wave_velocity = Vector2(0.1, 0.1)
+shader_parameter/edge_foam_depth_size = 1.0
+shader_parameter/wave_foam_amount = 0.8
+shader_parameter/foam_start = 0.15
+shader_parameter/foam_end = 0.3
+shader_parameter/foam_exponent = 2.0
+shader_parameter/refraction_amount = 0.5
+shader_parameter/refraction_exponent = 0.5
+shader_parameter/displacement_amount = 0.0
+shader_parameter/diffuse_steps = 12.0
+shader_parameter/diffuse_smoothness = 0.2
+shader_parameter/specular_steps = 12.0
+shader_parameter/specular_smoothness = 0.2
+
+[sub_resource type="BoxMesh" id="BoxMesh_wo7im"]
+size = Vector3(41.014587, 0.1538086, 48.365273)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sq80d"]
+size = Vector3(1113.7278, 20.75822, 1866.5618)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_1d752"]
+sky_top_color = Color(0.50954294, 0.06927336, 0.6573111, 1)
+sky_horizon_color = Color(0.64895177, 0.4065101, 0.5231459, 1)
+ground_bottom_color = Color(0.65099174, 0.12149466, 0, 1)
+ground_horizon_color = Color(0.64895177, 0.4065101, 0.5231459, 1)
+
+[sub_resource type="Sky" id="Sky_t3or0"]
+sky_material = SubResource("ProceduralSkyMaterial_1d752")
+
+[sub_resource type="Environment" id="Environment_mc4m0"]
+background_mode = 2
+sky = SubResource("Sky_t3or0")
+glow_enabled = true
+glow_intensity = 0.5
+glow_bloom = 1.0
+glow_hdr_threshold = 0.1
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.7308802, 0.46672213, 0.47464836, 1)
+fog_light_energy = 3.0
+fog_density = 1.0
+fog_sky_affect = 0.75
+fog_depth_curve = 0.22531264
+fog_depth_end = 2896.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1d752"]
+albedo_texture = ExtResource("3_3xhnt")
+uv1_scale = Vector3(0.3, 0.3, 0.3)
+uv1_triplanar = true
+
+[node name="InsideVolcano1" type="Node3D" unique_id=987290662 node_paths=PackedStringArray("Player", "InsideVolcano1FirstArea")]
+script = ExtResource("1_1d752")
+Player = NodePath("CharacterBody3D")
+InsideVolcano1FirstArea = NodePath("InsideVolcano1FirstArea")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=209526783]
+transform = Transform3D(-0.31299046, -0.35986066, 0.87894094, -0.3809936, 0.89528644, 0.23088121, -0.86998904, -0.2626073, -0.4173207, 0, 0, 0)
+light_color = Color(0.9539872, 0.45070434, 0.46097755, 1)
+light_energy = 3.0
+light_angular_distance = 15.0
+shadow_enabled = true
+directional_shadow_mode = 0
+
+[node name="Lava" type="Area3D" parent="." unique_id=1403858960]
+script = ExtResource("2_pshnk")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Lava" unique_id=258587522]
+transform = Transform3D(50, 0, 0, 0, 50, 0, 0, 0, 50, -108.60138, -5, 347.02817)
+material_override = SubResource("StandardMaterial3D_h3yu3")
+material_overlay = SubResource("ShaderMaterial_7ilg0")
+mesh = SubResource("BoxMesh_wo7im")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Lava" unique_id=1047361524]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.430708, -11.900335, -12.278107)
+shape = SubResource("BoxShape3D_sq80d")
+
+[node name="CharacterBody3D" parent="." unique_id=555433825 node_paths=PackedStringArray("PauseMenu", "GameOver") instance=ExtResource("4_h3yu3")]
+transform = Transform3D(-0.6595706, 0, 0.75164264, 0, 1, 0, -0.75164264, 0, -0.6595706, -27.867357, 2.8703215, 5.8410134)
+PauseMenu = NodePath("../Menus/PauseMenu")
+GameOver = NodePath("../Menus/GameOver")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1994704738]
+environment = SubResource("Environment_mc4m0")
+
+[node name="Crosshair" type="TextureRect" parent="." unique_id=1359874334]
+process_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -14.0
+offset_top = -14.0
+offset_right = 14.0
+offset_bottom = 14.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+mouse_behavior_recursive = 1
+texture = ExtResource("9_3k1oc")
+expand_mode = 4
+
+[node name="InsideVolcano1FirstArea" type="AudioStreamPlayer" parent="." unique_id=1444854008]
+stream = ExtResource("10_pshnk")
+volume_db = -50.0
+
+[node name="Menus" type="Node3D" parent="." unique_id=961853681]
+
+[node name="PauseMenu" parent="Menus" unique_id=1654811218 instance=ExtResource("8_mc4m0")]
+layer = 1
+visible = false
+
+[node name="GameOver" parent="Menus" unique_id=1813222266 instance=ExtResource("13_ygdou")]
+visible = false
+
+[node name="csg" type="Node3D" parent="." unique_id=1709367816]
+
+[node name="Platform" type="Node3D" parent="csg" unique_id=424775368]
+
+[node name="CSGBox3D5" type="CSGCylinder3D" parent="csg/Platform" unique_id=1117467182]
+transform = Transform3D(0.9985905, -0.053075135, 0, 0.053075135, 0.9985905, 0, 0, 0, 1, 2.619275, -1.3326883, -7.811327)
+use_collision = true
+collision_layer = 15
+collision_mask = 15
+radius = 10.924316
+height = 1.6450195
+material = SubResource("StandardMaterial3D_1d752")
+
+[node name="CSGBox3D6" type="CSGCylinder3D" parent="csg/Platform" unique_id=748457372]
+transform = Transform3D(0.9928017, -0.11976951, 0, 0.11976951, 0.9928017, 0, 0, 0, 1, -12.670235, -0.09930515, 2.7332401)
+use_collision = true
+collision_layer = 15
+collision_mask = 15
+radius = 8.99707
+height = 1.9912109
+material = SubResource("StandardMaterial3D_1d752")
+
+[node name="Bridge" type="CSGBox3D" parent="csg/Platform" unique_id=1729058111]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -52.62202, -0.80291843, 6.244134)
+use_collision = true
+collision_layer = 15
+collision_mask = 15
+size = Vector3(57.533722, 0.5839844, 6.385315)
+material = SubResource("StandardMaterial3D_1d752")
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="csg/Platform/Bridge" unique_id=436561794]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.339119, 0.8491211, -5.0748477)
+use_collision = true
+collision_layer = 15
+collision_mask = 15
+size = Vector3(48.463516, 2.2822266, 1.4988098)
+material = SubResource("StandardMaterial3D_1d752")
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="csg/Platform/Bridge" unique_id=576681750]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.3146667, 0.8491211, 5.1911964)
+use_collision = true
+collision_layer = 15
+collision_mask = 15
+size = Vector3(48.443787, 2.2822266, 1.4988098)
+material = SubResource("StandardMaterial3D_1d752")
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="csg/Platform/Bridge" unique_id=1903083369]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.259014, 6.132904, 3.6126614)
+use_collision = true
+collision_layer = 15
+collision_mask = 15
+size = Vector3(8.705578, 12.8497925, 1.4988098)
+material = SubResource("StandardMaterial3D_1d752")
+
+[node name="CSGBox3D14" type="CSGBox3D" parent="csg/Platform/Bridge" unique_id=82389968]
+transform = Transform3D(0.0046810494, 0, 0.99998903, 0, 1, 0, -0.99998903, 0, 0.0046810494, -28.230343, 6.1546326, 0.10177612)
+use_collision = true
+collision_layer = 15
+collision_mask = 15
+size = Vector3(8.705578, 12.8932495, 1.4988098)
+material = SubResource("StandardMaterial3D_1d752")
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="csg/Platform/Bridge" unique_id=1410255587]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.259014, 6.03598, -3.794941)
+use_collision = true
+collision_layer = 15
+collision_mask = 15
+size = Vector3(8.705578, 12.655945, 1.4988098)
+material = SubResource("StandardMaterial3D_1d752")
+
+[node name="CSGBox3D15" type="CSGBox3D" parent="csg/Platform/Bridge" unique_id=1031489517]
+transform = Transform3D(1, 0, 0, 0, 0.69608265, -0.71796167, 0, 0.71796167, 0.69608265, -25.227398, 10.011353, -3.5744104)
+use_collision = true
+collision_layer = 15
+collision_mask = 15
+size = Vector3(10.64234, 8.102905, 1.4988098)
+material = SubResource("StandardMaterial3D_1d752")
+
+[node name="CSGBox3D16" type="CSGBox3D" parent="csg/Platform/Bridge" unique_id=684542738]
+transform = Transform3D(1, 0, 0, 0, 0.6805944, 0.7326604, 0, -0.7326604, 0.6805944, -25.34605, 10.011353, 2.994916)
+use_collision = true
+collision_layer = 15
+collision_mask = 15
+size = Vector3(10.879644, 8.102905, 1.4988098)
+material = SubResource("StandardMaterial3D_1d752")
+
+[node name="CSGBox3D8" type="CSGCylinder3D" parent="csg/Platform" unique_id=169259010]
+transform = Transform3D(0.9672794, -0.077363096, -0.24163139, 0.07505653, 0.99700296, -0.01874954, 0.24235757, -2.9802322e-08, 0.97018695, 14.27898, -4.7822475, 9.763569)
+use_collision = true
+collision_layer = 15
+collision_mask = 15
+radius = 8.748047
+height = 9.190063
+material = SubResource("StandardMaterial3D_1d752")
+
+[node name="Walls" type="Node3D" parent="csg" unique_id=28488401]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="csg/Walls" unique_id=912539334]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.8083515, 23.554016, -25.563932)
+use_collision = true
+collision_layer = 15
+collision_mask = 15
+size = Vector3(70.97043, 50.21021, 1)
+material = SubResource("StandardMaterial3D_1d752")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="csg/Walls" unique_id=89029952]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2858105, 24.637787, 24.635302)
+use_collision = true
+collision_layer = 15
+collision_mask = 15
+size = Vector3(102.29547, 52.37775, 2.8285522)
+material = SubResource("StandardMaterial3D_1d752")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="csg/Walls" unique_id=22726244]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.992414, 31.607258, 1.1645813)
+use_collision = true
+collision_layer = 15
+collision_mask = 15
+size = Vector3(78.3974, 4.051058, 56.682343)
+material = SubResource("StandardMaterial3D_1d752")
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="csg/Walls" unique_id=1967863926]
+transform = Transform3D(0.9957168, -0.09245565, 0, 0.09245565, 0.9957168, 0, 0, 0, 1, 20.572035, 31.607258, 1.1645813)
+use_collision = true
+collision_layer = 15
+collision_mask = 15
+size = Vector3(78.3974, 4.051058, 56.682343)
+material = SubResource("StandardMaterial3D_1d752")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="csg/Walls" unique_id=855430705]
+transform = Transform3D(0.892174, -0.4516918, 0, 0.4516918, 0.892174, 0, 0, 0, 1, -5.5108156, 30.055752, 2.7557564)
+use_collision = true
+collision_layer = 15
+collision_mask = 15
+size = Vector3(46.031708, 4.051058, 56.682343)
+material = SubResource("StandardMaterial3D_1d752")
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="csg/Walls" unique_id=1179705164]
+transform = Transform3D(0.7908401, 0.612023, 0, -0.612023, 0.7908401, 0, 0, 0, 1, 2.3975525, 44.3921, 1.1645813)
+use_collision = true
+collision_layer = 15
+collision_mask = 15
+size = Vector3(50.723114, 4.051058, 56.682343)
+material = SubResource("StandardMaterial3D_1d752")
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="csg/Walls" unique_id=782998336]
+transform = Transform3D(0.11959896, 0.09255641, -0.98849857, -0.612023, 0.7908401, 0, 0.7817443, 0.60498387, 0.15123028, -5.2561336, 30.727627, 0.96542215)
+use_collision = true
+collision_layer = 15
+collision_mask = 15
+size = Vector3(84.08812, 4.051058, 57.849236)
+material = SubResource("StandardMaterial3D_1d752")
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="csg/Walls" unique_id=645562076]
+transform = Transform3D(0.11959896, 0.09255641, -0.98849857, 0.6614164, 0.73509914, 0.14885487, 0.7404219, -0.6716121, 0.02669876, -4.4915295, 39.16749, -5.1924367)
+use_collision = true
+collision_layer = 15
+collision_mask = 15
+size = Vector3(72.22191, 4.051058, 59.733513)
+material = SubResource("StandardMaterial3D_1d752")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="csg/Walls" unique_id=201659093]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 25.347416, 23.281525, -0.8349972)
+use_collision = true
+collision_layer = 15
+collision_mask = 15
+size = Vector3(50.568115, 49.665226, 1)
+material = SubResource("StandardMaterial3D_1d752")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="csg/Walls/CSGBox3D3" unique_id=1392895780]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9863586, -7.075203, 0)
+operation = 2
+use_collision = true
+collision_layer = 15
+collision_mask = 15
+size = Vector3(34.691467, 35.514816, 1)
+material = SubResource("StandardMaterial3D_1d752")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="csg/Walls" unique_id=107368886]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -43.814724, 23.38623, -0.8349972)
+use_collision = true
+collision_layer = 15
+collision_mask = 15
+size = Vector3(50.568115, 49.874638, 1)
+material = SubResource("StandardMaterial3D_1d752")
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="csg/Walls/CSGBox3D4" unique_id=105376894]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.1896057, -20.953522, 0)
+operation = 2
+use_collision = true
+collision_layer = 15
+collision_mask = 15
+size = Vector3(6.4850464, 7.9675922, 1)
+material = SubResource("StandardMaterial3D_1d752")
+
+[node name="CSGBox3D15" type="CSGBox3D" parent="csg/Walls" unique_id=1108175464]
+transform = Transform3D(1, 0, 0, 0, -0.6326684, -0.7744229, 0, 0.7744229, -0.6326684, -42.48344, 10.128399, 8.989668)
+use_collision = true
+collision_layer = 15
+collision_mask = 15
+size = Vector3(2.6736145, 9.00647, 1.4988098)
+material = SubResource("StandardMaterial3D_1d752")
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="csg/Walls" unique_id=1686731233]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42.48344, 3.4083242, 1.1692863)
+use_collision = true
+collision_layer = 15
+collision_mask = 15
+size = Vector3(2.6736145, 9.00647, 1.4988098)
+material = SubResource("StandardMaterial3D_1d752")
+
+[node name="CSGBox3D14" type="CSGBox3D" parent="csg/Walls" unique_id=1685445136]
+transform = Transform3D(1, 0, 0, 0, -0.6721679, 0.74039876, 0, -0.74039876, -0.6721679, -42.48344, 10.128399, 3.255072)
+use_collision = true
+collision_layer = 15
+collision_mask = 15
+size = Vector3(2.6736145, 9.00647, 1.4988098)
+material = SubResource("StandardMaterial3D_1d752")
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="csg/Walls" unique_id=223503445]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42.836365, 3.6210012, 11.43533)
+use_collision = true
+collision_layer = 15
+collision_mask = 15
+size = Vector3(1.6724854, 9.431824, 1.4988098)
+material = SubResource("StandardMaterial3D_1d752")
+
+[connection signal="body_entered" from="Lava" to="Lava" method="_on_body_entered"]

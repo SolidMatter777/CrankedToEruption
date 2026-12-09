@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cw14sdtpl3uml"
+path="res://.godot/imported/Week 19 - Dark Portents MYSTERIOUS TRAVELER.ogg-49dcd7117586a6d7b3c894cdecdd0e5c.oggvorbisstr"
+
+[deps]
+
+source_file="res://Music/Week 19 - Dark Portents MYSTERIOUS TRAVELER.ogg"
+dest_files=["res://.godot/imported/Week 19 - Dark Portents MYSTERIOUS TRAVELER.ogg-49dcd7117586a6d7b3c894cdecdd0e5c.oggvorbisstr"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4

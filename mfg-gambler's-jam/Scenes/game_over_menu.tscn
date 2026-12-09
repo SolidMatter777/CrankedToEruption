@@ -1,0 +1,114 @@
+[gd_scene format=3 uid="uid://cdxnvimt80m1u"]
+
+[ext_resource type="Script" uid="uid://cf04732gfrftx" path="res://Scripts/game_over_menu.gd" id="1_arass"]
+[ext_resource type="FontFile" uid="uid://db6qujc63nr1c" path="res://fonts/dalek_pinpoint/DalekPinpointBold.ttf" id="2_i22rp"]
+[ext_resource type="FontFile" uid="uid://ddiw58xgs8h86" path="res://fonts/ancient_geek/geek.ttf" id="3_dsdey"]
+
+[node name="GameOver" type="CanvasLayer" unique_id=1813222266]
+
+[node name="GameOverMenu" type="Control" parent="." unique_id=1281211479 node_paths=PackedStringArray("LoadingScreen")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_behavior_recursive = 2
+script = ExtResource("1_arass")
+LoadingScreen = NodePath("")
+
+[node name="Restart" type="Button" parent="GameOverMenu" unique_id=2102025933]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -238.0
+offset_top = 61.0
+offset_right = 244.0
+offset_bottom = 116.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.84313726, 0.5529412, 0.1254902, 1)
+theme_override_colors/font_hover_color = Color(0.95, 0.95, 0.95, 1)
+theme_override_colors/font_outline_color = Color(0.7764706, 0, 0.72156864, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("2_i22rp")
+theme_override_font_sizes/font_size = 45
+text = "Restart Level
+"
+icon_alignment = 1
+expand_icon = true
+
+[node name="Exit" type="Button" parent="GameOverMenu" unique_id=734362501]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -240.0
+offset_top = 136.0
+offset_right = 242.0
+offset_bottom = 191.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.844113, 0, 0.12447383, 1)
+theme_override_colors/font_hover_color = Color(0.95, 0.95, 0.95, 1)
+theme_override_colors/font_outline_color = Color(0.7764706, 0, 0.72156864, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("2_i22rp")
+theme_override_font_sizes/font_size = 45
+text = "Exit"
+icon_alignment = 1
+expand_icon = true
+
+[node name="Title" type="Label" parent="GameOverMenu" unique_id=534268953]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -235.0
+offset_top = -185.0
+offset_right = 236.0
+offset_bottom = 58.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.23529412, 0.12156863, 1)
+theme_override_colors/font_shadow_color = Color(0.9122707, 3.1766297e-06, 6.738305e-07, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/line_spacing = -6
+theme_override_constants/outline_size = 20
+theme_override_fonts/font = ExtResource("3_dsdey")
+theme_override_font_sizes/font_size = 100
+text = "Game
+Over"
+horizontal_alignment = 1
+
+[node name="Tip" type="Label" parent="GameOverMenu" unique_id=183364722]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -232.0
+offset_top = 197.0
+offset_right = 239.0
+offset_bottom = 314.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.23529412, 0.12156863, 1)
+theme_override_colors/font_shadow_color = Color(0.9122707, 3.1766297e-06, 6.738305e-07, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/line_spacing = -6
+theme_override_constants/outline_size = 20
+theme_override_fonts/font = ExtResource("3_dsdey")
+theme_override_font_sizes/font_size = 45
+horizontal_alignment = 1
+
+[connection signal="button_down" from="GameOverMenu/Restart" to="GameOverMenu" method="_on_restart_button_down"]
+[connection signal="button_down" from="GameOverMenu/Exit" to="GameOverMenu" method="_on_exit_button_down"]

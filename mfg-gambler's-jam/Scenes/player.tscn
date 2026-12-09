@@ -1,0 +1,188 @@
+[gd_scene format=3 uid="uid://cnyqhkjqishxu"]
+
+[ext_resource type="Texture2D" uid="uid://dseqd817e45" path="res://regulartextures/green.png" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://bqrqrju1pbfev" path="res://Scripts/player.gd" id="1_cvnsp"]
+[ext_resource type="Script" uid="uid://c8kgs0dqt6cyw" path="res://Scripts/hand.gd" id="3_8erm5"]
+[ext_resource type="Script" uid="uid://y27vk7snui47" path="res://Scripts/state_machine.gd" id="3_vgqql"]
+[ext_resource type="Script" uid="uid://ctwthuqffgyf1" path="res://Scripts/idle.gd" id="4_x3wgy"]
+[ext_resource type="Script" uid="uid://bfnvl58p5hawi" path="res://Scripts/moving.gd" id="5_3smsa"]
+[ext_resource type="Texture2D" uid="uid://bk54wfmh7p0vg" path="res://regulartextures/white.png" id="5_gymyn"]
+[ext_resource type="Script" uid="uid://h2jpb16klu6s" path="res://Scripts/jumping.gd" id="6_8erm5"]
+[ext_resource type="Texture2D" uid="uid://4hs3ko8o27ra" path="res://regulartextures/black.png" id="6_gymyn"]
+[ext_resource type="Script" uid="uid://ba8kkat0xnvhm" path="res://Scripts/pick_up_component.gd" id="9_f1ek2"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_sq80d"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_onrkg"]
+albedo_texture = ExtResource("1_4flbx")
+uv1_scale = Vector3(10, 10, 10)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_sq80d"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ukyrk"]
+albedo_texture = ExtResource("5_gymyn")
+metallic = 0.8
+metallic_texture = ExtResource("6_gymyn")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+
+[sub_resource type="Animation" id="Animation_3smsa"]
+resource_name = "Headbob"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera3D:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0.5, 0), Vector3(0.035, 0.6, 0), Vector3(0, 0.5, 0), Vector3(-0.035, 0.6, 0), Vector3(0, 0.5, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_8erm5"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0.5, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MeshInstance3D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_tx1dd"]
+resource_name = "die"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MeshInstance3D:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 2.7320812),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, -1.5, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_f1ek2"]
+_data = {
+&"Headbob": SubResource("Animation_3smsa"),
+&"RESET": SubResource("Animation_8erm5"),
+&"die": SubResource("Animation_tx1dd")
+}
+
+[node name="CharacterBody3D" type="CharacterBody3D" unique_id=555433825 node_paths=PackedStringArray("Camera", "Ray", "Hand", "CharMesh", "Anim") groups=["Player"]]
+process_mode = 3
+script = ExtResource("1_cvnsp")
+Camera = NodePath("Camera3D")
+Ray = NodePath("Camera3D/RayCast3D")
+Hand = NodePath("Camera3D/Hand")
+CharMesh = NodePath("MeshInstance3D")
+Anim = NodePath("AnimationPlayer")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1590341121]
+shape = SubResource("CapsuleShape3D_sq80d")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=41919578]
+material_overlay = SubResource("StandardMaterial3D_onrkg")
+mesh = SubResource("CapsuleMesh_sq80d")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=713153648]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+fov = 90.0
+
+[node name="RayCast3D" type="RayCast3D" parent="Camera3D" unique_id=717414667]
+target_position = Vector3(0, 0, -5)
+collision_mask = 7
+
+[node name="PickUpComponent" type="Node3D" parent="Camera3D" unique_id=488913312 node_paths=PackedStringArray("Ray", "Hand", "Player", "Camera", "TalkLabel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+script = ExtResource("9_f1ek2")
+Ray = NodePath("../RayCast3D")
+Hand = NodePath("../Hand")
+Player = NodePath("../..")
+Camera = NodePath("..")
+TalkLabel = NodePath("../../TalkLabel")
+metadata/_custom_type_script = "uid://ba8kkat0xnvhm"
+
+[node name="Hand" type="Marker3D" parent="Camera3D" unique_id=28399871]
+transform = Transform3D(0.9914449, 0.022665637, 0.12854321, 0, 0.9848077, -0.17364818, -0.1305262, 0.17216259, 0.9763826, 0.3349542, -0.20410681, -0.60102695)
+script = ExtResource("3_8erm5")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Camera3D/Hand" unique_id=1440632310]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+visible = false
+material = SubResource("StandardMaterial3D_ukyrk")
+
+[node name="StateMachine" type="Node" parent="." unique_id=1003852425 node_paths=PackedStringArray("target", "initial_state", "label")]
+script = ExtResource("3_vgqql")
+target = NodePath("..")
+initial_state = NodePath("Idle")
+label = NodePath("../StateLabel")
+metadata/_custom_type_script = "uid://y27vk7snui47"
+
+[node name="Idle" type="Node" parent="StateMachine" unique_id=40096199 node_paths=PackedStringArray("MovingState", "JumpingState", "Anim", "target")]
+script = ExtResource("4_x3wgy")
+MovingState = NodePath("../Moving")
+JumpingState = NodePath("../Jumping")
+Anim = NodePath("../../AnimationPlayer")
+target = NodePath("../..")
+metadata/_custom_type_script = "uid://c1ud5535ibr37"
+
+[node name="Moving" type="Node" parent="StateMachine" unique_id=606324137 node_paths=PackedStringArray("IdleState", "JumpingState", "Anim", "target")]
+script = ExtResource("5_3smsa")
+IdleState = NodePath("../Idle")
+JumpingState = NodePath("../Jumping")
+Anim = NodePath("../../AnimationPlayer")
+target = NodePath("../..")
+metadata/_custom_type_script = "uid://c1ud5535ibr37"
+
+[node name="Jumping" type="Node" parent="StateMachine" unique_id=1680370907 node_paths=PackedStringArray("IdleState", "MovingState", "Anim", "target")]
+script = ExtResource("6_8erm5")
+IdleState = NodePath("../Idle")
+MovingState = NodePath("../Moving")
+Anim = NodePath("../../AnimationPlayer")
+target = NodePath("../..")
+metadata/_custom_type_script = "uid://c1ud5535ibr37"
+
+[node name="StateLabel" type="Label" parent="." unique_id=1753898038]
+visible = false
+offset_right = 97.0
+offset_bottom = 49.0
+theme_override_font_sizes/font_size = 35
+text = "State:"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=427785713]
+libraries/ = SubResource("AnimationLibrary_f1ek2")
+
+[node name="TalkLabel" type="Label" parent="." unique_id=990166925]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -576.0
+offset_top = -104.0
+offset_right = 576.0
+grow_horizontal = 2
+grow_vertical = 0
+horizontal_alignment = 1

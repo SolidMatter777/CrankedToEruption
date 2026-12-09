@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://dd7m36g4pgb6p"]
+
+[ext_resource type="Script" uid="uid://ddob824r4pv0s" path="res://Scripts/grenade.gd" id="1_5rnft"]
+[ext_resource type="Texture2D" uid="uid://cykh2uyyt0wsf" path="res://regulartextures/red.png" id="2_ft0g1"]
+[ext_resource type="Script" uid="uid://dit8ksymfhd44" path="res://Scripts/grenade_purpose.gd" id="3_ft0g1"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_24g56"]
+albedo_texture = ExtResource("2_ft0g1")
+
+[sub_resource type="BoxMesh" id="BoxMesh_sq80d"]
+size = Vector3(0.30611038, 0.25930023, 0.21206665)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_644mh"]
+size = Vector3(1.2890015, 1, 1)
+
+[node name="Grenade" type="RigidBody3D" unique_id=1563558276 node_paths=PackedStringArray("ExplodeTimer", "ItemPurposeComponent") groups=["Item"]]
+collision_layer = 2
+collision_mask = 2
+contact_monitor = true
+max_contacts_reported = 1
+script = ExtResource("1_5rnft")
+ThrowMultiplier = 30.0
+ExplodeTimer = NodePath("ExplodeTimer")
+ItemPurposeComponent = NodePath("ItemPurposeComponent")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1303607750]
+material_overlay = SubResource("StandardMaterial3D_24g56")
+mesh = SubResource("BoxMesh_sq80d")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1859122604]
+transform = Transform3D(0.45, 0, 0, 0, 0.45, 0, 0, 0, 0.45, -0.0011993404, 0, 0)
+shape = SubResource("BoxShape3D_644mh")
+
+[node name="ExplodeTimer" type="Timer" parent="." unique_id=328230422]
+wait_time = 1.5
+one_shot = true
+
+[node name="ItemPurposeComponent" type="Node3D" parent="." unique_id=937109752 node_paths=PackedStringArray("ExplodeTimer", "mesh", "Item")]
+script = ExtResource("3_ft0g1")
+ExplodeTimer = NodePath("../ExplodeTimer")
+mesh = NodePath("../MeshInstance3D")
+Item = NodePath("..")
+metadata/_custom_type_script = "uid://gn460kscp3mv"
+
+[connection signal="body_entered" from="." to="ItemPurposeComponent" method="_on_grenade_body_entered"]
+[connection signal="timeout" from="ExplodeTimer" to="ItemPurposeComponent" method="_on_explode_timer_timeout"]

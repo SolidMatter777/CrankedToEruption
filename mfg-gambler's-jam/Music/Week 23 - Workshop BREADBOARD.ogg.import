@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cml2fktjogofs"
+path="res://.godot/imported/Week 23 - Workshop BREADBOARD.ogg-40c19f56f89883f367f36f935077c866.oggvorbisstr"
+
+[deps]
+
+source_file="res://Music/Week 23 - Workshop BREADBOARD.ogg"
+dest_files=["res://.godot/imported/Week 23 - Workshop BREADBOARD.ogg-40c19f56f89883f367f36f935077c866.oggvorbisstr"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4
