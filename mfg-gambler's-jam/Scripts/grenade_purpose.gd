@@ -2,18 +2,28 @@ extends ItemPurposeComponent
 
 @export var ExplodeTimer: Timer
 @export var mesh: MeshInstance3D
-var USE: bool
+@export var collision: CollisionShape3D
+@export var AOE: float = 25
+@export var damage: float = 50
+@export var damagehitmultiplier: float = 2
+var USE: bool = false
+var ACTIVATED: bool = false
 
 func use_item_2():
 	USE = true
 
-
-func _on_grenade_body_entered(body: Node) -> void:
-	if USE:
-		mesh.scale = Vector3(25.5, 25.5, 25.5)
-		await get_tree().create_timer(0.5).timeout
-		mesh.scale = Vector3(1.0, 1.0, 1.0)
 func _physics_process(delta: float) -> void:
 	if USE:
-		print("rotating")
 		mesh.rotate_x(-50)
+
+func _on_fireball_body_entered(body: Node) -> void:
+	if body.is_in_group("Enemy") and not ACTIVATED:
+		body.damaged(damage * damagehitmultiplier)
+	elif body.is_in_group("Enemy") and ACTIVATED:
+		body.damaged(damage)
+	if USE:
+		mesh.scale = Vector3(AOE, AOE, AOE)
+		collision.scale = Vector3(AOE, AOE, AOE)
+		ACTIVATED = true
+		await get_tree().create_timer(1).timeout
+		get_parent().queue_free()

@@ -13,9 +13,9 @@ size = Vector3(0.30611038, 0.25930023, 0.21206665)
 [sub_resource type="BoxShape3D" id="BoxShape3D_644mh"]
 size = Vector3(1.2890015, 1, 1)
 
-[node name="Grenade" type="RigidBody3D" unique_id=1563558276 node_paths=PackedStringArray("ExplodeTimer", "ItemPurposeComponent") groups=["Item"]]
-collision_layer = 2
-collision_mask = 2
+[node name="Fireball" type="RigidBody3D" unique_id=1563558276 node_paths=PackedStringArray("ExplodeTimer", "ItemPurposeComponent") groups=["Item"]]
+collision_layer = 128
+collision_mask = 128
 contact_monitor = true
 max_contacts_reported = 1
 script = ExtResource("1_5rnft")
@@ -35,12 +35,13 @@ shape = SubResource("BoxShape3D_644mh")
 wait_time = 1.5
 one_shot = true
 
-[node name="ItemPurposeComponent" type="Node3D" parent="." unique_id=937109752 node_paths=PackedStringArray("ExplodeTimer", "mesh", "Item")]
+[node name="ItemPurposeComponent" type="Node3D" parent="." unique_id=937109752 node_paths=PackedStringArray("ExplodeTimer", "mesh", "collision", "Item")]
 script = ExtResource("3_ft0g1")
 ExplodeTimer = NodePath("../ExplodeTimer")
 mesh = NodePath("../MeshInstance3D")
+collision = NodePath("../CollisionShape3D")
 Item = NodePath("..")
 metadata/_custom_type_script = "uid://gn460kscp3mv"
 
-[connection signal="body_entered" from="." to="ItemPurposeComponent" method="_on_grenade_body_entered"]
+[connection signal="body_entered" from="." to="ItemPurposeComponent" method="_on_fireball_body_entered"]
 [connection signal="timeout" from="ExplodeTimer" to="ItemPurposeComponent" method="_on_explode_timer_timeout"]
