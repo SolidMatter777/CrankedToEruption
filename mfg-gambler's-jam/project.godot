@@ -33,6 +33,7 @@ enabled=PackedStringArray("res://addons/terrain_3d/plugin.cfg")
 
 Player=""
 Item=""
+Enemy=""
 
 [input]
 

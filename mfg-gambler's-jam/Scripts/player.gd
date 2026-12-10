@@ -69,16 +69,16 @@ func set_paused(value: bool) -> void:
 	)
 	
 	
-func die(reason):
+func die():
 	Alive = false
 	Anim.stop()
 	Anim.play("die")
 	Anim.speed_scale = 0.8
-	var tween = create_tween()
+	var tween = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	tween.set_parallel(true)
-	tween.tween_property(Camera, "position:y", 4.0, 1.25)
-	tween.tween_property(Camera, "position:z", 4.0, 1.25)
-	tween.tween_property(Camera, "rotation:x", deg_to_rad(-30.0), 1.25)
+	tween.tween_property(Camera, "position:y", 4.0, 3.25)
+	tween.tween_property(Camera, "position:z", 4.0, 3.25)
+	tween.tween_property(Camera, "rotation:x", deg_to_rad(-30.0), 3.25)
 	await tween.finished
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	GameOver.show()

@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://n6mqbmjacgtk"]
+
+[ext_resource type="Texture2D" uid="uid://cykh2uyyt0wsf" path="res://regulartextures/red.png" id="1_ow0ua"]
+[ext_resource type="Script" uid="uid://w45aa5m7c8sc" path="res://Scripts/red_volco.gd" id="1_wkhk6"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wkhk6"]
+albedo_texture = ExtResource("1_ow0ua")
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_52p2j"]
+
+[node name="RedVolco" type="CharacterBody3D" unique_id=1589486079 node_paths=PackedStringArray("nav") groups=["Enemy"]]
+script = ExtResource("1_wkhk6")
+nav = NodePath("NavigationAgent3D")
+SPEED = 5.0
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=816496220]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+size = Vector3(1, 2.0039368, 1)
+material = SubResource("StandardMaterial3D_wkhk6")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=417277922]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_52p2j")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=2125070866]
