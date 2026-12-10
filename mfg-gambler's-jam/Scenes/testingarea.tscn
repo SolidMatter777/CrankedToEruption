@@ -234,39 +234,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5717926, 5.6100674, 0)
 [node name="Wrench" parent="ItemContainer" unique_id=1592383507 instance=ExtResource("4_7bi4r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.0140333, 0.68963623, -4.227759)
 
-[node name="Wrench2" parent="ItemContainer" unique_id=1563558276 instance=ExtResource("4_7bi4r")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.0140333, 0.68963623, -1.9097652)
-
-[node name="Wrench3" parent="ItemContainer" unique_id=238423324 instance=ExtResource("4_7bi4r")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.9481945, 0.69163895, -0.96320343)
-
-[node name="Wrench5" parent="ItemContainer" unique_id=1057842115 instance=ExtResource("4_7bi4r")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2800074, 0.69163895, -0.96320343)
-
-[node name="Wrench6" parent="ItemContainer" unique_id=1149078806 instance=ExtResource("4_7bi4r")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2800074, 0.69163895, 0.23618567)
-
-[node name="Wrench7" parent="ItemContainer" unique_id=147867233 instance=ExtResource("4_7bi4r")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2800074, 0.69163895, 1.7988213)
-
-[node name="Wrench8" parent="ItemContainer" unique_id=1159477675 instance=ExtResource("4_7bi4r")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2800074, 0.69163895, 3.6867666)
-
-[node name="Wrench9" parent="ItemContainer" unique_id=1459865192 instance=ExtResource("4_7bi4r")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2800074, 0.69163895, 5.113553)
-
-[node name="Wrench10" parent="ItemContainer" unique_id=122416985 instance=ExtResource("4_7bi4r")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.39123, 0.69163895, 5.113553)
-
-[node name="Wrench11" parent="ItemContainer" unique_id=1697477282 instance=ExtResource("4_7bi4r")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.39123, 0.69163895, 2.3848114)
-
-[node name="Wrench12" parent="ItemContainer" unique_id=1540891436 instance=ExtResource("4_7bi4r")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.869951, 0.69163895, 2.3848114)
-
-[node name="Wrench13" parent="ItemContainer" unique_id=1848711745 instance=ExtResource("4_7bi4r")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.272938, 0.69163895, 2.3848114)
-
 [node name="Wrench14" parent="ItemContainer" unique_id=838280112 instance=ExtResource("4_7bi4r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.272938, 0.69163895, 2.3848114)
 

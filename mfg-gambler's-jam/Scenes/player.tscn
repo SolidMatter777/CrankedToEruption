@@ -6,9 +6,7 @@
 [ext_resource type="Script" uid="uid://y27vk7snui47" path="res://Scripts/state_machine.gd" id="3_vgqql"]
 [ext_resource type="Script" uid="uid://ctwthuqffgyf1" path="res://Scripts/idle.gd" id="4_x3wgy"]
 [ext_resource type="Script" uid="uid://bfnvl58p5hawi" path="res://Scripts/moving.gd" id="5_3smsa"]
-[ext_resource type="Texture2D" uid="uid://bk54wfmh7p0vg" path="res://regulartextures/white.png" id="5_gymyn"]
 [ext_resource type="Script" uid="uid://h2jpb16klu6s" path="res://Scripts/jumping.gd" id="6_8erm5"]
-[ext_resource type="Texture2D" uid="uid://4hs3ko8o27ra" path="res://regulartextures/black.png" id="6_gymyn"]
 [ext_resource type="Script" uid="uid://ba8kkat0xnvhm" path="res://Scripts/pick_up_component.gd" id="9_f1ek2"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_sq80d"]
@@ -18,12 +16,6 @@ albedo_texture = ExtResource("1_4flbx")
 uv1_scale = Vector3(10, 10, 10)
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_sq80d"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ukyrk"]
-albedo_texture = ExtResource("5_gymyn")
-metallic = 0.8
-metallic_texture = ExtResource("6_gymyn")
-uv1_scale = Vector3(0.5, 0.5, 0.5)
 
 [sub_resource type="Animation" id="Animation_3smsa"]
 resource_name = "Headbob"
@@ -125,13 +117,8 @@ TalkLabel = NodePath("../../TalkLabel")
 metadata/_custom_type_script = "uid://ba8kkat0xnvhm"
 
 [node name="Hand" type="Marker3D" parent="Camera3D" unique_id=28399871]
-transform = Transform3D(0.9914449, 0.022665637, 0.12854321, 0, 0.9848077, -0.17364818, -0.1305262, 0.17216259, 0.9763826, 0.3349542, -0.20410681, -0.60102695)
+transform = Transform3D(0.9914449, 0.022665637, 0.12854321, 0, 0.9848077, -0.17364818, -0.1305262, 0.17216259, 0.9763826, 0.3349542, -0.20410681, -1.4221103)
 script = ExtResource("3_8erm5")
-
-[node name="CSGBox3D" type="CSGBox3D" parent="Camera3D/Hand" unique_id=1440632310]
-transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
-visible = false
-material = SubResource("StandardMaterial3D_ukyrk")
 
 [node name="StateMachine" type="Node" parent="." unique_id=1003852425 node_paths=PackedStringArray("target", "initial_state", "label")]
 script = ExtResource("3_vgqql")
