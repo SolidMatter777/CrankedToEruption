@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://bfnvl58p5hawi" path="res://Scripts/moving.gd" id="5_3smsa"]
 [ext_resource type="Script" uid="uid://h2jpb16klu6s" path="res://Scripts/jumping.gd" id="6_8erm5"]
 [ext_resource type="Script" uid="uid://ba8kkat0xnvhm" path="res://Scripts/pick_up_component.gd" id="9_f1ek2"]
+[ext_resource type="FontFile" uid="uid://n6urje6v1fjj" path="res://fonts/diogenes/DIOGENES.ttf" id="9_tx1dd"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_sq80d"]
 
@@ -82,9 +83,10 @@ _data = {
 &"die": SubResource("Animation_tx1dd")
 }
 
-[node name="CharacterBody3D" type="CharacterBody3D" unique_id=555433825 node_paths=PackedStringArray("Camera", "Ray", "Hand", "CharMesh", "Anim") groups=["Player"]]
+[node name="CharacterBody3D" type="CharacterBody3D" unique_id=555433825 node_paths=PackedStringArray("ItemLabel", "Camera", "Ray", "Hand", "CharMesh", "Anim") groups=["Player"]]
 process_mode = 3
 script = ExtResource("1_cvnsp")
+ItemLabel = NodePath("ItemLabel")
 Camera = NodePath("Camera3D")
 Ray = NodePath("Camera3D/RayCast3D")
 Hand = NodePath("Camera3D/Hand")
@@ -173,3 +175,20 @@ offset_right = 576.0
 grow_horizontal = 2
 grow_vertical = 0
 horizontal_alignment = 1
+
+[node name="ItemLabel" type="Label" parent="." unique_id=2112237757]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -420.0
+offset_top = -86.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 21
+theme_override_fonts/font = ExtResource("9_tx1dd")
+theme_override_font_sizes/font_size = 50
+horizontal_alignment = 2
+vertical_alignment = 2

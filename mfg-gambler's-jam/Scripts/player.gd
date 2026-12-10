@@ -1,5 +1,6 @@
 extends CharacterBody3D
 
+@export var ItemLabel: Label
 @export var PauseMenu: CanvasLayer
 @export var GameOver: CanvasLayer
 @export var SPEED: float = 8.0
@@ -17,11 +18,16 @@ extends CharacterBody3D
 @export var	Anim: AnimationPlayer
 var pausemenu_on : bool = false
 
+@export var EQUIPPED_ITEM: Node3D
+
 
 func _ready():
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _physics_process(delta: float) -> void:
+	if EQUIPPED_ITEM:
+		ItemLabel.text = EQUIPPED_ITEM.name
+		
 	if Input.is_action_just_pressed("pause"):
 		set_paused(not get_tree().paused)
 		

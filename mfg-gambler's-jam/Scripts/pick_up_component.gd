@@ -24,6 +24,7 @@ func _physics_process(delta: float) -> void:
 			var object = Ray.get_collider()
 			if object.is_in_group("Item"):
 				if HandOccupied:
+					Player.EQUIPPED_ITEM = object
 					HandOccupied = true
 					HeldItem.freeze = false
 					HeldItem.reparent(ItemContainer)
@@ -33,6 +34,7 @@ func _physics_process(delta: float) -> void:
 					object.global_transform = Hand.global_transform
 					object.reparent(self)
 				elif !HandOccupied:
+					Player.EQUIPPED_ITEM = object
 					HandOccupied = true
 					HeldItem = object
 					UseItem.connect(HeldItem.use_item_1)
