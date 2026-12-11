@@ -10,9 +10,11 @@
 [ext_resource type="PackedScene" uid="uid://mvj7umo0fjjt" path="res://Scenes/pause_menu.tscn" id="8_mc4m0"]
 [ext_resource type="Texture2D" uid="uid://briyxwrfd3kmo" path="res://Crosshairs/crosshair-114.png" id="9_3k1oc"]
 [ext_resource type="AudioStream" uid="uid://neundqounq53" path="res://Music/Week 13 - Primordial Soup MELODY.ogg" id="10_pshnk"]
+[ext_resource type="FontFile" uid="uid://d3pws7x311w0o" path="res://fonts/faith_collapsing/Faith Collapsing.ttf" id="12_jh1kw"]
 [ext_resource type="PackedScene" uid="uid://dd7m36g4pgb6p" path="res://Scenes/grenade.tscn" id="12_ygdou"]
 [ext_resource type="PackedScene" uid="uid://cyrjdc2fnso52" path="res://Scenes/wrench.tscn" id="13_k3gl0"]
 [ext_resource type="PackedScene" uid="uid://cdxnvimt80m1u" path="res://Scenes/game_over_menu.tscn" id="13_ygdou"]
+[ext_resource type="PackedScene" uid="uid://bpox2w1t4mx8u" path="res://Scenes/old_dude.tscn" id="14_k3gl0"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h3yu3"]
 emission_enabled = true
@@ -117,7 +119,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.430708, -11.900335, -12.27
 shape = SubResource("BoxShape3D_sq80d")
 
 [node name="CharacterBody3D" parent="." unique_id=555433825 node_paths=PackedStringArray("PauseMenu", "GameOver", "ItemContainer") instance=ExtResource("4_h3yu3")]
-transform = Transform3D(-0.6595706, 0, 0.75164264, 0, 1, 0, -0.75164264, 0, -0.6595706, -27.867357, 2.8703215, 5.8410134)
+transform = Transform3D(0.02750501, 0, 0.9996217, 0, 1, 0, -0.9996217, 0, 0.02750501, -27.867357, 1.4317827, 5.8410134)
 PauseMenu = NodePath("../Menus/PauseMenu")
 GameOver = NodePath("../Menus/GameOver")
 ItemContainer = NodePath("../ItemContainer")
@@ -187,19 +189,19 @@ size = Vector3(57.533722, 0.5839844, 6.385315)
 material = SubResource("StandardMaterial3D_1d752")
 
 [node name="CSGBox3D10" type="CSGBox3D" parent="csg/Platform/Bridge" unique_id=436561794]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.339119, 0.8491211, -5.0748477)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.339119, 4.534546, -5.0748477)
 use_collision = true
 collision_layer = 15
 collision_mask = 15
-size = Vector3(48.463516, 2.2822266, 1.4988098)
+size = Vector3(48.463516, 9.653076, 1.4988098)
 material = SubResource("StandardMaterial3D_1d752")
 
 [node name="CSGBox3D11" type="CSGBox3D" parent="csg/Platform/Bridge" unique_id=576681750]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.3146667, 0.8491211, 5.1911964)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.3146667, 4.258148, 5.1911964)
 use_collision = true
 collision_layer = 15
 collision_mask = 15
-size = Vector3(48.443787, 2.2822266, 1.4988098)
+size = Vector3(48.443787, 9.100281, 1.4988098)
 material = SubResource("StandardMaterial3D_1d752")
 
 [node name="CSGBox3D12" type="CSGBox3D" parent="csg/Platform/Bridge" unique_id=1903083369]
@@ -242,6 +244,81 @@ collision_mask = 15
 size = Vector3(10.879644, 9.402893, 1.4988098)
 material = SubResource("StandardMaterial3D_1d752")
 
+[node name="Uncle" type="CSGBox3D" parent="csg/Platform" unique_id=316107269]
+transform = Transform3D(-0.157814, 0, -0.98746884, 0, 1, 0, 0.98746884, 0, -0.157814, -1.4461045, 16.434437, -83.38249)
+use_collision = true
+collision_layer = 15
+collision_mask = 15
+size = Vector3(18.584476, 0.5839844, 6.385315)
+material = SubResource("StandardMaterial3D_1d752")
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="csg/Platform/Uncle" unique_id=963078635]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7573318, 6.132904, 3.6126614)
+use_collision = true
+collision_layer = 15
+collision_mask = 15
+size = Vector3(8.705578, 12.8497925, 1.4988098)
+material = SubResource("StandardMaterial3D_1d752")
+
+[node name="CSGBox3D14" type="CSGBox3D" parent="csg/Platform/Uncle" unique_id=2010709950]
+transform = Transform3D(0.0046810494, 0, 0.99998903, 0, 1, 0, -0.99998903, 0, 0.0046810494, -8.741859, 6.1546326, 0.10177612)
+use_collision = true
+collision_layer = 15
+collision_mask = 15
+size = Vector3(8.705578, 12.8932495, 1.4988098)
+material = SubResource("StandardMaterial3D_1d752")
+
+[node name="Label3D" type="Label3D" parent="csg/Platform/Uncle/CSGBox3D14" unique_id=621940485]
+transform = Transform3D(3, 0, -5.9604645e-08, 0, 3, 0, 5.9604645e-08, 0, 3, 0.13802338, -0.91802025, 0.8384323)
+text = "I will be gone for quite a while
+i went to the volcano
+it needs to erupt.
+All of you, just stay there.
+If I don't come back,
+I hid a spare key in
+Son's big house, somewhere
+up there. 
+Take good care of it,
+don't drop it in the lava.
+This volcano needs to erupt, 
+it is way too cold, we will go
+extinct if the Volcos keep
+protecting their Volcano"
+font = ExtResource("12_jh1kw")
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="csg/Platform/Uncle" unique_id=1091447071]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5059967, 6.03598, -3.794941)
+use_collision = true
+collision_layer = 15
+collision_mask = 15
+size = Vector3(8.705578, 12.655945, 1.4988098)
+material = SubResource("StandardMaterial3D_1d752")
+
+[node name="CSGBox3D15" type="CSGBox3D" parent="csg/Platform/Uncle" unique_id=1702371083]
+transform = Transform3D(1, 0, 0, 0, 0.69608265, -0.71796167, 0, 0.71796167, 0.69608265, -4.4247055, 10.011353, -3.5744095)
+use_collision = true
+collision_layer = 15
+collision_mask = 15
+size = Vector3(10.64234, 8.102905, 1.4988098)
+material = SubResource("StandardMaterial3D_1d752")
+
+[node name="CSGBox3D16" type="CSGBox3D" parent="csg/Platform/Uncle" unique_id=2014625742]
+transform = Transform3D(1, 0, 0, 0, 0.6805944, 0.7326604, 0, -0.7326604, 0.6805944, -4.5726395, 10.453734, 2.518691)
+use_collision = true
+collision_layer = 15
+collision_mask = 15
+size = Vector3(10.879644, 9.402893, 1.4988098)
+material = SubResource("StandardMaterial3D_1d752")
+
+[node name="CSGBox3D19" type="CSGCylinder3D" parent="csg/Platform/Uncle" unique_id=1251388473]
+transform = Transform3D(-1.1802117, 0.3320783, 1.5801448, 0.21534346, 1.9721346, -0.2536188, -1.6002365, 0.020474844, -1.199522, 50.315502, -12.852776, 10.310851)
+use_collision = true
+collision_layer = 15
+collision_mask = 15
+radius = 1.3242188
+height = 0.6303711
+material = SubResource("StandardMaterial3D_3k1oc")
+
 [node name="CSGBox3D8" type="CSGCylinder3D" parent="csg/Platform" unique_id=169259010]
 transform = Transform3D(0.9672795, -0.07736311, -0.24163143, 0.058632243, 0.9947581, -0.08377927, 0.24684602, 0.066870496, 0.9667449, 14.553117, -8.280121, 9.260149)
 use_collision = true
@@ -254,88 +331,88 @@ material = SubResource("StandardMaterial3D_1d752")
 [node name="Walls" type="Node3D" parent="csg" unique_id=28488401]
 
 [node name="CSGBox3D" type="CSGBox3D" parent="csg/Walls" unique_id=912539334]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.8083515, 23.554016, -25.563932)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.8083515, 16.280699, -25.563932)
 use_collision = true
 collision_layer = 15
 collision_mask = 15
-size = Vector3(70.97043, 50.21021, 1)
+size = Vector3(70.97043, 35.663574, 1)
 material = SubResource("StandardMaterial3D_1d752")
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="csg/Walls" unique_id=89029952]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2858105, 24.637787, 24.635302)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4513874, 16.69673, 24.635302)
 use_collision = true
 collision_layer = 15
 collision_mask = 15
-size = Vector3(102.29547, 52.37775, 2.8285522)
+size = Vector3(90.821075, 36.495636, 2.8285522)
 material = SubResource("StandardMaterial3D_1d752")
 
 [node name="CSGBox3D5" type="CSGBox3D" parent="csg/Walls" unique_id=22726244]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.460203, 31.607258, -0.15553093)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.243027, 31.607258, -0.15553093)
 use_collision = true
 collision_layer = 15
 collision_mask = 15
 size = Vector3(73.33298, 4.051058, 51.132412)
 material = SubResource("StandardMaterial3D_1d752")
 
+[node name="CSGBox3D8" type="CSGBox3D" parent="csg/Walls" unique_id=123500642]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5672684, 21.35647, -0.15553093)
+use_collision = true
+collision_layer = 15
+collision_mask = 15
+size = Vector3(53.712387, 4.051058, 51.132412)
+material = SubResource("StandardMaterial3D_1d752")
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="csg/Walls" unique_id=1911844950]
+transform = Transform3D(1, 0, 0, 0, 0.7316862, -0.6816417, 0, 0.6816417, 0.7316862, -14.708122, 40.06761, 18.636423)
+use_collision = true
+collision_layer = 15
+collision_mask = 15
+size = Vector3(86.26317, 4.051058, 44.24978)
+material = SubResource("StandardMaterial3D_1d752")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="csg/Walls" unique_id=1439305161]
+transform = Transform3D(1, 0, 0, 0, 0.79750866, 0.60330755, 0, -0.60330755, 0.79750866, -14.701042, 40.969803, -13.641779)
+use_collision = true
+collision_layer = 15
+collision_mask = 15
+size = Vector3(86.24901, 4.051058, 49.296837)
+material = SubResource("StandardMaterial3D_1d752")
+
 [node name="CSGBox3D10" type="CSGBox3D" parent="csg/Walls" unique_id=1967863926]
-transform = Transform3D(0.9957168, -0.09245565, 0, 0.09245565, 0.9957168, 0, 0, 0, 1, 20.572035, 31.607258, -1.8681068)
+transform = Transform3D(0.9957168, -0.09245565, 0, 0.09245565, 0.9957168, 0, 0, 0, 1, 42.74957, 33.666515, -1.8681068)
 use_collision = true
 collision_layer = 15
 collision_mask = 15
-size = Vector3(78.3974, 4.051058, 47.97857)
-material = SubResource("StandardMaterial3D_1d752")
-
-[node name="CSGBox3D6" type="CSGBox3D" parent="csg/Walls" unique_id=855430705]
-transform = Transform3D(0.892174, -0.4516918, 0, 0.4516918, 0.892174, 0, 0, 0, 1, -5.04222, 29.13019, 0.122341156)
-use_collision = true
-collision_layer = 15
-collision_mask = 15
-size = Vector3(46.031708, 1.9762125, 51.415512)
-material = SubResource("StandardMaterial3D_1d752")
-
-[node name="CSGBox3D7" type="CSGBox3D" parent="csg/Walls" unique_id=1179705164]
-transform = Transform3D(0.7908401, 0.612023, 0, -0.612023, 0.7908401, 0, 0, 0, 1, 2.3975525, 44.3921, -1.8444252)
-use_collision = true
-collision_layer = 15
-collision_mask = 15
-size = Vector3(50.723114, 4.051058, 47.598198)
-material = SubResource("StandardMaterial3D_1d752")
-
-[node name="CSGBox3D9" type="CSGBox3D" parent="csg/Walls" unique_id=645562076]
-transform = Transform3D(0.11959896, 0.09255641, -0.98849857, 0.6614164, 0.73509914, 0.14885487, 0.7404219, -0.6716121, 0.02669876, -5.5696316, 33.205276, -11.86683)
-use_collision = true
-collision_layer = 15
-collision_mask = 15
-size = Vector3(31.749325, 4.051058, 59.733513)
+size = Vector3(33.851532, 4.051058, 47.97857)
 material = SubResource("StandardMaterial3D_1d752")
 
 [node name="CSGBox3D3" type="CSGBox3D" parent="csg/Walls" unique_id=201659093]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 25.347416, 23.281525, -0.8349972)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 25.347416, 16.128828, -0.8349972)
 use_collision = true
 collision_layer = 15
 collision_mask = 15
-size = Vector3(50.568115, 49.665226, 1)
+size = Vector3(50.568115, 35.359833, 1)
 material = SubResource("StandardMaterial3D_1d752")
 
 [node name="CSGBox3D6" type="CSGBox3D" parent="csg/Walls/CSGBox3D3" unique_id=1392895780]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9863586, -7.075203, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.783974, -11.918018, 0)
 operation = 2
 use_collision = true
 collision_layer = 15
 collision_mask = 15
-size = Vector3(34.691467, 35.514816, 1)
+size = Vector3(22.993668, 25.829185, 1)
 material = SubResource("StandardMaterial3D_1d752")
 
 [node name="CSGBox3D4" type="CSGBox3D" parent="csg/Walls" unique_id=107368886]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -43.814724, 23.38623, -0.8349972)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -43.814724, 14.946573, 0.4658451)
 use_collision = true
 collision_layer = 15
 collision_mask = 15
-size = Vector3(50.568115, 49.874638, 1)
+size = Vector3(53.1698, 32.995323, 1)
 material = SubResource("StandardMaterial3D_1d752")
 
 [node name="CSGBox3D10" type="CSGBox3D" parent="csg/Walls/CSGBox3D4" unique_id=105376894]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.1896057, -20.953522, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.80739, -11.640193, 0)
 operation = 2
 use_collision = true
 collision_layer = 15
@@ -343,7 +420,7 @@ collision_mask = 15
 size = Vector3(6.4850464, 7.9675922, 1)
 material = SubResource("StandardMaterial3D_1d752")
 
-[node name="CSGBox3D15" type="CSGBox3D" parent="csg/Walls" unique_id=1108175464]
+[node name="doorframe" type="CSGBox3D" parent="csg/Walls" unique_id=1108175464]
 transform = Transform3D(1, 0, 0, 0, -0.6326684, -0.7744229, 0, 0.7744229, -0.6326684, -42.48344, 9.607308, 9.627513)
 use_collision = true
 collision_layer = 15
@@ -351,24 +428,56 @@ collision_mask = 15
 size = Vector3(2.6736145, 10.653748, 1.4988098)
 material = SubResource("StandardMaterial3D_1d752")
 
-[node name="CSGBox3D13" type="CSGBox3D" parent="csg/Walls" unique_id=1686731233]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42.48344, 3.4083242, 1.1692863)
-use_collision = true
-collision_layer = 15
-collision_mask = 15
-size = Vector3(2.6736145, 9.00647, 1.4988098)
-material = SubResource("StandardMaterial3D_1d752")
-
-[node name="CSGBox3D14" type="CSGBox3D" parent="csg/Walls" unique_id=1685445136]
-transform = Transform3D(1, 0, 0, 0, -0.6721679, 0.74039876, 0, -0.74039876, -0.6721679, -42.48344, 9.603986, 2.6774263)
+[node name="CSGBox3D14" type="CSGBox3D" parent="csg/Walls/doorframe" unique_id=1685445136]
+transform = Transform3D(1, 0, 0, 0, -0.14812234, -0.9889691, 0, 0.9889691, -0.14812234, 0, -5.3802037, 4.3996725)
 use_collision = true
 collision_layer = 15
 collision_mask = 15
 size = Vector3(2.6736145, 10.5668335, 1.4988098)
 material = SubResource("StandardMaterial3D_1d752")
 
-[node name="CSGBox3D12" type="CSGBox3D" parent="csg/Walls" unique_id=223503445]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42.836365, 3.6210012, 11.43533)
+[node name="CSGBox3D13" type="CSGBox3D" parent="csg/Walls/doorframe" unique_id=1686731233]
+transform = Transform3D(1, 0, 0, 0, -0.6326684, 0.7744229, 0, -0.7744229, -0.6326684, 0, -2.6283426, 10.151888)
+use_collision = true
+collision_layer = 15
+collision_mask = 15
+size = Vector3(2.6736145, 9.00647, 1.4988098)
+material = SubResource("StandardMaterial3D_1d752")
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="csg/Walls/doorframe" unique_id=223503445]
+transform = Transform3D(1, 0, 0, 0, -0.6326684, 0.7744229, 0, -0.7744229, -0.6326684, -0.35292435, 5.1873627, 3.4921846)
+use_collision = true
+collision_layer = 15
+collision_mask = 15
+size = Vector3(1.6724854, 9.431824, 1.4988098)
+material = SubResource("StandardMaterial3D_1d752")
+
+[node name="doorframe2" type="CSGBox3D" parent="csg/Walls" unique_id=299758565]
+transform = Transform3D(2, 0, 0, 0, -1.2653366, -1.5488458, 0, 1.5488458, -1.2653366, 25.947756, 19.645819, -3.8047242)
+use_collision = true
+collision_layer = 15
+collision_mask = 15
+size = Vector3(2.6736145, 10.653748, 1.4988098)
+material = SubResource("StandardMaterial3D_1d752")
+
+[node name="CSGBox3D14" type="CSGBox3D" parent="csg/Walls/doorframe2" unique_id=1999031925]
+transform = Transform3D(1, 0, 0, 0, -0.14812234, -0.9889691, 0, 0.9889691, -0.14812234, 0, -5.3802037, 4.3996725)
+use_collision = true
+collision_layer = 15
+collision_mask = 15
+size = Vector3(2.6736145, 10.5668335, 1.4988098)
+material = SubResource("StandardMaterial3D_1d752")
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="csg/Walls/doorframe2" unique_id=1542831151]
+transform = Transform3D(1, 0, 0, 0, -0.6326684, 0.7744229, 0, -0.7744229, -0.6326684, 0, -2.6283426, 10.151888)
+use_collision = true
+collision_layer = 15
+collision_mask = 15
+size = Vector3(2.6736145, 9.00647, 1.4988098)
+material = SubResource("StandardMaterial3D_1d752")
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="csg/Walls/doorframe2" unique_id=2035902720]
+transform = Transform3D(1, 0, 0, 0, -0.6326684, 0.7744229, 0, -0.7744229, -0.6326684, -0.35292435, 5.1873627, 3.4921846)
 use_collision = true
 collision_layer = 15
 collision_mask = 15
@@ -557,6 +666,15 @@ radius = 4.8754883
 height = 0.5839844
 material = SubResource("StandardMaterial3D_3k1oc")
 
+[node name="CSGBox3D33" type="CSGCylinder3D" parent="csg/Scatters/rock scatter2" unique_id=2105104123]
+transform = Transform3D(0.7930185, 0.1543599, 0.58931714, -0.1573135, 0.9864445, -0.046689358, -0.58853555, -0.055682078, 0.80655164, -1.3471107, 10.445107, -40.412277)
+use_collision = true
+collision_layer = 15
+collision_mask = 15
+radius = 1.4418945
+height = 0.5839844
+material = SubResource("StandardMaterial3D_3k1oc")
+
 [node name="CSGBox3D25" type="CSGCylinder3D" parent="csg/Scatters/rock scatter2" unique_id=640611891]
 transform = Transform3D(0.8710757, 0.11484057, 0.47753417, 0.31006926, 0.6254467, -0.71601224, -0.3808993, 0.77176785, 0.50920314, -9.638802, 21.904745, -26.676683)
 use_collision = true
@@ -567,7 +685,52 @@ height = 15.437988
 material = SubResource("StandardMaterial3D_3k1oc")
 
 [node name="CSGBox3D26" type="CSGCylinder3D" parent="csg/Scatters/rock scatter2" unique_id=390790517]
-transform = Transform3D(0.7351889, 0.08794688, 0.6721332, -0.54968077, 0.6575802, 0.5152061, -0.39667162, -0.7482315, 0.53178954, -8.266186, 29.282183, -16.71638)
+transform = Transform3D(0.7351888, 0.08794685, 0.67213327, -0.54968077, 0.6575802, 0.515206, -0.39667162, -0.74823135, 0.53178954, -9.189491, 29.427753, -16.696962)
+use_collision = true
+collision_layer = 15
+collision_mask = 15
+radius = 1.7597656
+height = 4.215332
+material = SubResource("StandardMaterial3D_3k1oc")
+
+[node name="CSGBox3D27" type="CSGCylinder3D" parent="csg/Scatters/rock scatter2" unique_id=1243481354]
+transform = Transform3D(0.8366661, 0.17863199, 0.5177656, -0.328184, 0.920331, 0.21279842, -0.43850332, -0.3479634, 0.8286356, -8.456844, 32.377274, -11.833174)
+use_collision = true
+collision_layer = 15
+collision_mask = 15
+radius = 1.7597656
+height = 4.215332
+material = SubResource("StandardMaterial3D_3k1oc")
+
+[node name="CSGBox3D28" type="CSGCylinder3D" parent="csg/Scatters/rock scatter2" unique_id=888352879]
+transform = Transform3D(0.8366661, 0.17863199, 0.5177656, -0.328184, 0.920331, 0.21279842, -0.43850332, -0.3479634, 0.8286356, -1.758728, 33.089455, -12.065748)
+use_collision = true
+collision_layer = 15
+collision_mask = 15
+radius = 1.7597656
+height = 4.215332
+material = SubResource("StandardMaterial3D_3k1oc")
+
+[node name="CSGBox3D29" type="CSGCylinder3D" parent="csg/Scatters/rock scatter2" unique_id=2001619378]
+transform = Transform3D(0.8366661, 0.17863199, 0.5177656, -0.328184, 0.920331, 0.21279842, -0.43850332, -0.3479634, 0.8286356, 5.106062, 33.042816, -12.263823)
+use_collision = true
+collision_layer = 15
+collision_mask = 15
+radius = 1.7597656
+height = 4.215332
+material = SubResource("StandardMaterial3D_3k1oc")
+
+[node name="CSGBox3D30" type="CSGCylinder3D" parent="csg/Scatters/rock scatter2" unique_id=98118808]
+transform = Transform3D(0.8366661, 0.17863199, 0.5177656, -0.328184, 0.920331, 0.21279842, -0.43850332, -0.3479634, 0.8286356, 10.569961, 32.96255, -12.419241)
+use_collision = true
+collision_layer = 15
+collision_mask = 15
+radius = 1.7597656
+height = 4.215332
+material = SubResource("StandardMaterial3D_3k1oc")
+
+[node name="CSGBox3D31" type="CSGCylinder3D" parent="csg/Scatters/rock scatter2" unique_id=2012362524]
+transform = Transform3D(0.8366661, 0.17863199, 0.5177656, -0.328184, 0.920331, 0.21279842, -0.43850332, -0.3479634, 0.8286356, 16.379452, 32.99491, -12.590597)
 use_collision = true
 collision_layer = 15
 collision_mask = 15
@@ -971,7 +1134,7 @@ height = 2.8427734
 material = SubResource("StandardMaterial3D_3k1oc")
 
 [node name="CSGBox3D26" type="CSGCylinder3D" parent="csg/Scatters/extrascatters/outsideOUTSIDEscatters2/outsidescatters4/rock scatter 3" unique_id=1101225457]
-transform = Transform3D(0.5186554, 0.2424168, 0.8198974, 0.008309735, 0.95748776, -0.28835475, -0.8549427, 0.15637033, 0.4945904, 37.161995, -7.854952, -0.3773651)
+transform = Transform3D(0.5186554, 0.2424168, 0.8198975, 0.008309735, 0.9574877, -0.28835475, -0.8549427, 0.15637034, 0.4945904, 35.49103, -7.603025, -1.0248775)
 use_collision = true
 collision_layer = 15
 collision_mask = 15
@@ -980,7 +1143,7 @@ height = 2.8427734
 material = SubResource("StandardMaterial3D_3k1oc")
 
 [node name="CSGBox3D27" type="CSGCylinder3D" parent="csg/Scatters/extrascatters/outsideOUTSIDEscatters2/outsidescatters4/rock scatter 3" unique_id=374715365]
-transform = Transform3D(0.5186554, 0.24241689, 0.81989753, 0.008309735, 0.9574876, -0.28835475, -0.8549427, 0.1563704, 0.49459046, 36.439587, -7.577143, 1.5949612)
+transform = Transform3D(0.5186554, 0.24241692, 0.81989753, 0.008309735, 0.9574875, -0.28835475, -0.8549427, 0.1563704, 0.49459046, 33.34271, -7.110236, 0.39489746)
 use_collision = true
 collision_layer = 15
 collision_mask = 15
@@ -1694,12 +1857,12 @@ height = 0.5839844
 material = SubResource("StandardMaterial3D_3k1oc")
 
 [node name="CSGBox3D14" type="CSGCylinder3D" parent="csg/Scatters/extrascatters/outsideOUTSIDEscatters2/outsidescatters3/rock scatter 3" unique_id=1217510263]
-transform = Transform3D(0.9133883, 0.3754074, -0.15745157, -0.31843552, 0.8998296, 0.29817033, 0.253615, -0.22220717, 0.9414369, -7.1236877, 2.1029549, 18.517654)
+transform = Transform3D(0.91338867, 0.3754076, -0.15745151, -0.31843573, 0.89983, 0.29817033, 0.25361508, -0.2222072, 0.94143695, -6.3435454, 3.9729147, 18.055885)
 use_collision = true
 collision_layer = 15
 collision_mask = 15
 radius = 1.7597656
-height = 0.5839844
+height = 4.7402344
 material = SubResource("StandardMaterial3D_3k1oc")
 
 [node name="CSGBox3D15" type="CSGCylinder3D" parent="csg/Scatters/extrascatters/outsideOUTSIDEscatters2/outsidescatters3/rock scatter 3" unique_id=499860105]
@@ -1767,6 +1930,51 @@ material = SubResource("StandardMaterial3D_3k1oc")
 
 [node name="CSGBox3D23" type="CSGCylinder3D" parent="csg/Scatters/extrascatters/outsideOUTSIDEscatters2/outsidescatters3/rock scatter 3" unique_id=739192581]
 transform = Transform3D(0.9729973, 0.043607548, -0.22665942, -0.0483493, 0.99871165, -0.015407868, 0.22569555, 0.025950648, 0.97385216, -11.006237, 2.4944825, 20.466576)
+use_collision = true
+collision_layer = 15
+collision_mask = 15
+radius = 0.9169922
+height = 1.2333984
+material = SubResource("StandardMaterial3D_3k1oc")
+
+[node name="CSGBox3D25" type="CSGCylinder3D" parent="csg/Scatters/extrascatters/outsideOUTSIDEscatters2/outsidescatters3/rock scatter 3" unique_id=1382248751]
+transform = Transform3D(0.9729975, 0.043607607, -0.22665942, -0.04834931, 0.998712, -0.015407875, 0.2256956, 0.025950648, 0.97385216, -9.464222, 7.0915704, 17.03218)
+use_collision = true
+collision_layer = 15
+collision_mask = 15
+radius = 0.9169922
+height = 1.2333984
+material = SubResource("StandardMaterial3D_3k1oc")
+
+[node name="CSGBox3D26" type="CSGCylinder3D" parent="csg/Scatters/extrascatters/outsideOUTSIDEscatters2/outsidescatters3/rock scatter 3" unique_id=734802553]
+transform = Transform3D(0.9729975, 0.043607667, -0.22665942, -0.04834931, 0.99871224, -0.015407875, 0.2256956, 0.025950633, 0.97385216, -12.765639, 8.450589, 16.174599)
+use_collision = true
+collision_layer = 15
+collision_mask = 15
+radius = 0.9169922
+height = 1.2333984
+material = SubResource("StandardMaterial3D_3k1oc")
+
+[node name="CSGBox3D27" type="CSGCylinder3D" parent="csg/Scatters/extrascatters/outsideOUTSIDEscatters2/outsidescatters3/rock scatter 3" unique_id=309325169]
+transform = Transform3D(0.9824477, 0.13138622, -0.13241751, -0.06021409, 0.8952339, 0.44151133, 0.17655312, -0.42578864, 0.8874307, -15.154779, 9.293244, 17.655453)
+use_collision = true
+collision_layer = 15
+collision_mask = 15
+radius = 0.9169922
+height = 1.2333984
+material = SubResource("StandardMaterial3D_3k1oc")
+
+[node name="CSGBox3D28" type="CSGCylinder3D" parent="csg/Scatters/extrascatters/outsideOUTSIDEscatters2/outsidescatters3/rock scatter 3" unique_id=599082204]
+transform = Transform3D(0.9824477, 0.13138628, -0.13241741, -0.06021403, 0.8952344, 0.44151142, 0.17655312, -0.42578876, 0.8874307, -14.7629795, 10.683253, 19.926502)
+use_collision = true
+collision_layer = 15
+collision_mask = 15
+radius = 0.9169922
+height = 1.2333984
+material = SubResource("StandardMaterial3D_3k1oc")
+
+[node name="CSGBox3D29" type="CSGCylinder3D" parent="csg/Scatters/extrascatters/outsideOUTSIDEscatters2/outsidescatters3/rock scatter 3" unique_id=432677051]
+transform = Transform3D(0.9824478, 0.13138631, -0.13241728, -0.060213946, 0.8952349, 0.44151154, 0.17655312, -0.42578882, 0.88743085, -14.470101, 11.830934, 22.238064)
 use_collision = true
 collision_layer = 15
 collision_mask = 15
@@ -4842,16 +5050,16 @@ material = SubResource("StandardMaterial3D_3k1oc")
 transform = Transform3D(0.35221025, 0, -0.9359209, 0, 1, 0, 0.9359209, 0, 0.35221025, -24.277191, 0, -115.002075)
 
 [node name="rock scatter 3" type="CSGCylinder3D" parent="csg/Scatters/extrascatters/outsideOUTSIDEscatters/outsidescatters2" unique_id=2143114168]
-transform = Transform3D(-0.65963066, 0.2588647, 1.8702627, 0.35301313, 1.9630879, -0.14720711, -1.8547977, 0.28156245, -0.69314826, 43.97883, 4.8282027, -8.397448)
+transform = Transform3D(-0.6596338, 0.2588647, 1.8702686, 0.35301313, 1.9630879, -0.14720711, -1.8548033, 0.28156245, -0.693152, 44.23922, 6.8027782, -8.114241)
 use_collision = true
 collision_layer = 15
 collision_mask = 15
 radius = 3.165039
-height = 7.2676086
+height = 9.279312
 material = SubResource("StandardMaterial3D_3k1oc")
 
 [node name="CSGBox3D9" type="CSGCylinder3D" parent="csg/Scatters/extrascatters/outsideOUTSIDEscatters/outsidescatters2/rock scatter 3" unique_id=1675763281]
-transform = Transform3D(0.41575745, -0.17764479, 0.8919574, 0.08481516, 0.9840376, 0.15644975, -0.90551215, 0.010606386, 0.42418793, -5.298893, 0.68647385, 4.623106)
+transform = Transform3D(0.41575742, -0.17764477, 0.8919574, 0.084815174, 0.98403764, 0.15644976, -0.9055122, 0.010606378, 0.4241879, -5.6560154, -1.2994673, 4.772028)
 use_collision = true
 collision_layer = 15
 collision_mask = 15
@@ -4860,7 +5068,7 @@ height = 0.5839844
 material = SubResource("StandardMaterial3D_3k1oc")
 
 [node name="CSGBox3D10" type="CSGCylinder3D" parent="csg/Scatters/extrascatters/outsideOUTSIDEscatters/outsidescatters2/rock scatter 3" unique_id=2079944518]
-transform = Transform3D(0.668707, 0.15435989, 0.72732663, -0.14579524, 0.9864444, -0.07530754, -0.7290917, -0.055682074, 0.68214726, 1.0684853, 0.12279129, 6.1478286)
+transform = Transform3D(0.6687071, 0.15435988, 0.7273266, -0.14579524, 0.98644435, -0.07530751, -0.72909176, -0.055682078, 0.68214726, 0.2806816, -4.2581434, 6.476343)
 use_collision = true
 collision_layer = 15
 collision_mask = 15
@@ -4878,7 +5086,7 @@ height = 11.426758
 material = SubResource("StandardMaterial3D_3k1oc")
 
 [node name="CSGBox3D24" type="CSGCylinder3D" parent="csg/Scatters/extrascatters/outsideOUTSIDEscatters/outsidescatters2/rock scatter 3" unique_id=1371076423]
-transform = Transform3D(0.9079506, -0.029928714, 0.41800684, -0.1469879, 0.9113381, 0.38452196, -0.3924541, -0.41056877, 0.823051, -5.4896126, 1.5476401, 8.975641)
+transform = Transform3D(0.90795064, -0.029928729, 0.41800687, -0.1469879, 0.91133803, 0.38452196, -0.3924541, -0.41056877, 0.823051, -5.993349, -1.253617, 9.185699)
 use_collision = true
 collision_layer = 15
 collision_mask = 15
@@ -4937,33 +5145,6 @@ use_collision = true
 collision_layer = 15
 collision_mask = 15
 radius = 1.3242188
-height = 1.2333984
-material = SubResource("StandardMaterial3D_3k1oc")
-
-[node name="CSGBox3D19" type="CSGCylinder3D" parent="csg/Scatters/extrascatters/outsideOUTSIDEscatters/outsidescatters2/rock scatter 3" unique_id=1251388473]
-transform = Transform3D(0.9729973, 0.043607548, -0.22665942, -0.0483493, 0.99871165, -0.015407868, 0.22569555, 0.025950648, 0.97385216, -20.596966, 3.4041514, 9.994872)
-use_collision = true
-collision_layer = 15
-collision_mask = 15
-radius = 1.3242188
-height = 1.2333984
-material = SubResource("StandardMaterial3D_3k1oc")
-
-[node name="CSGBox3D20" type="CSGCylinder3D" parent="csg/Scatters/extrascatters/outsideOUTSIDEscatters/outsidescatters2/rock scatter 3" unique_id=366955544]
-transform = Transform3D(0.9729973, 0.043607548, -0.22665942, -0.0483493, 0.99871165, -0.015407868, 0.22569555, 0.025950648, 0.97385216, -22.352379, 3.4855971, 6.5714426)
-use_collision = true
-collision_layer = 15
-collision_mask = 15
-radius = 0.9169922
-height = 1.2333984
-material = SubResource("StandardMaterial3D_3k1oc")
-
-[node name="CSGBox3D21" type="CSGCylinder3D" parent="csg/Scatters/extrascatters/outsideOUTSIDEscatters/outsidescatters2/rock scatter 3" unique_id=1997425637]
-transform = Transform3D(0.9729973, 0.043607548, -0.22665942, -0.0483493, 0.99871165, -0.015407868, 0.22569555, 0.025950648, 0.97385216, -22.352379, 3.4855971, 6.5714426)
-use_collision = true
-collision_layer = 15
-collision_mask = 15
-radius = 0.9169922
 height = 1.2333984
 material = SubResource("StandardMaterial3D_3k1oc")
 
@@ -5293,6 +5474,15 @@ material = SubResource("StandardMaterial3D_3k1oc")
 
 [node name="CSGBox3D22" type="CSGCylinder3D" parent="csg/Scatters/extrascatters/outsideOUTSIDEscatters/outsidescatters2/rock scatter 2" unique_id=79025888]
 transform = Transform3D(0.9729974, 0.043607548, -0.22665864, -0.048349302, 0.9987128, -0.015407847, 0.22569555, 0.02595067, 0.9738533, -16.034786, 3.5590744, 15.198502)
+use_collision = true
+collision_layer = 15
+collision_mask = 15
+radius = 0.9169922
+height = 2.3789063
+material = SubResource("StandardMaterial3D_3k1oc")
+
+[node name="CSGBox3D26" type="CSGCylinder3D" parent="csg/Scatters/extrascatters/outsideOUTSIDEscatters/outsidescatters2/rock scatter 2" unique_id=581723279]
+transform = Transform3D(0.9729972, 0.04360757, -0.22665864, -0.048349317, 0.9987128, -0.0154078305, 0.22569555, 0.025950674, 0.9738533, -15.619487, 6.2485905, 14.100325)
 use_collision = true
 collision_layer = 15
 collision_mask = 15
@@ -10377,12 +10567,12 @@ height = 0.5839844
 material = SubResource("StandardMaterial3D_3k1oc")
 
 [node name="CSGBox3D11" type="CSGCylinder3D" parent="csg/Scatters/extrascatters2/outsideOUTSIDEscatters/outsidescatters3/rock scatter 2" unique_id=140679681]
-transform = Transform3D(0.91136825, 0.15435982, 0.38155037, -0.16392307, 0.98644406, -0.007530229, -0.37754077, -0.055682093, 0.9243172, -4.772152, 1.5327039, 10.496979)
+transform = Transform3D(0.91136706, 0.15435962, 0.38155016, -0.16392305, 0.9864438, -0.007530108, -0.37754127, -0.055682104, 0.9243185, -4.1482863, 5.5195417, 10.271946)
 use_collision = true
 collision_layer = 15
 collision_mask = 15
 radius = 2.0576172
-height = 1.078125
+height = 9.161377
 material = SubResource("StandardMaterial3D_3k1oc")
 
 [node name="CSGBox3D25" type="CSGCylinder3D" parent="csg/Scatters/extrascatters2/outsideOUTSIDEscatters/outsidescatters3/rock scatter 2" unique_id=1693124494]
@@ -14580,11 +14770,11 @@ material = SubResource("StandardMaterial3D_3k1oc")
 transform = Transform3D(0.8768142, 0, 0.48082957, 0, 1, 0, -0.48082957, 0, 0.8768142, 42.49324, 0, 75.64092)
 
 [node name="rock scatter 3" type="CSGCylinder3D" parent="csg/Scatters/extrascatters3/outsideOUTSIDEscatters/outsidescatters4" unique_id=1898570950]
-transform = Transform3D(-0.6596302, 0.25886458, 1.870261, 0.35301313, 1.9630879, -0.14720711, -1.8547963, 0.28156227, -0.6931475, 43.336525, -0.04311475, -9.095354)
+transform = Transform3D(-0.65963, 0.25886446, 1.8702608, 0.35301313, 1.9630879, -0.14720711, -1.8547957, 0.28156215, -0.69314754, 43.336525, -0.04311475, -9.095352)
 use_collision = true
 collision_layer = 15
 collision_mask = 15
-radius = 3.165039
+radius = 3.578125
 height = 2.3027954
 material = SubResource("StandardMaterial3D_3k1oc")
 
@@ -15735,12 +15925,12 @@ height = 1.078125
 material = SubResource("StandardMaterial3D_3k1oc")
 
 [node name="CSGBox3D25" type="CSGCylinder3D" parent="csg/Scatters/extrascatters3/outsideOUTSIDEscatters/outsidescatters3/rock scatter 4" unique_id=786532454]
-transform = Transform3D(0.91136825, 0.15435982, 0.38155037, -0.16392307, 0.98644406, -0.0075302236, -0.37754077, -0.055682093, 0.9243172, 7.6355743, -1.139276, 4.6192703)
+transform = Transform3D(0.91136706, 0.15435962, 0.38155013, -0.16392307, 0.9864439, -0.0075301304, -0.37754115, -0.05568212, 0.92431813, 8.277508, 2.963041, 4.387699)
 use_collision = true
 collision_layer = 15
 collision_mask = 15
 radius = 2.0576172
-height = 1.078125
+height = 9.395508
 material = SubResource("StandardMaterial3D_3k1oc")
 
 [node name="CSGBox3D24" type="CSGCylinder3D" parent="csg/Scatters/extrascatters3/outsideOUTSIDEscatters/outsidescatters3/rock scatter 4" unique_id=602540873]
@@ -37931,5 +38121,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.1995, -0.42444587, -3.42594
 
 [node name="Wrench4" parent="ItemContainer" unique_id=72124652 instance=ExtResource("13_k3gl0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.979213, -0.39707446, -5.62444)
+
+[node name="OldDude" parent="." unique_id=811959750 node_paths=PackedStringArray("Player", "Uncle") instance=ExtResource("14_k3gl0")]
+transform = Transform3D(-0.1863282, 0, 2.2422717, 0, 2.25, 0, -2.2422717, 0, -0.1863282, -75.78543, 5.6454806, 6.175968)
+Player = NodePath("../CharacterBody3D")
+Uncle = NodePath("../csg/Platform/Uncle")
 
 [connection signal="body_entered" from="Lava" to="Lava" method="_on_body_entered"]

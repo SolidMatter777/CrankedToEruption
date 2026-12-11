@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://bpox2w1t4mx8u"]
+
+[ext_resource type="Script" uid="uid://btovwullv0yeh" path="res://Scripts/old_dude.gd" id="1_l3rpo"]
+[ext_resource type="Texture2D" uid="uid://dkm0oypbwangd" path="res://regulartextures/purple.png" id="2_rg5ck"]
+[ext_resource type="Texture2D" uid="uid://ciyo301smh6u6" path="res://regulartextures/lebron.jpg" id="3_6ekg3"]
+[ext_resource type="PackedScene" uid="uid://dx1vq6uhrx5kt" path="res://Scenes/dialogue_manager.tscn" id="4_rg5ck"]
+[ext_resource type="AudioStream" uid="uid://cw14sdtpl3uml" path="res://Music/Week 19 - Dark Portents MYSTERIOUS TRAVELER.ogg" id="5_6ekg3"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aiygi"]
+albedo_texture = ExtResource("2_rg5ck")
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_52p2j"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sq80d"]
+size = Vector3(2.7132583, 3.7370453, 6.0894175)
+
+[node name="OldDude" type="Node3D" unique_id=811959750 node_paths=PackedStringArray("Sprite", "DialogueManager", "Audio") groups=["NPC"]]
+process_mode = 3
+script = ExtResource("1_l3rpo")
+Sprite = NodePath("Sprite3D")
+DialogueManager = NodePath("DialogueManager")
+Audio = NodePath("AudioStreamPlayer")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1857351778]
+visible = false
+material_overlay = SubResource("StandardMaterial3D_aiygi")
+mesh = SubResource("CapsuleMesh_52p2j")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1711912586]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)
+texture = ExtResource("3_6ekg3")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1154531286]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1627127210]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09750414, -0.8995285, 2.9521766)
+shape = SubResource("BoxShape3D_sq80d")
+debug_color = Color(0.99142987, 0, 0.27168146, 0.41960785)
+
+[node name="DialogueManager" parent="." unique_id=332584263 node_paths=PackedStringArray("Music") instance=ExtResource("4_rg5ck")]
+Music = NodePath("../AudioStreamPlayer")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1833219857]
+stream = ExtResource("5_6ekg3")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

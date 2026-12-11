@@ -16,6 +16,7 @@ extends CharacterBody3D
 @export var InsideVolcano1FirstArea: AudioStreamPlayer
 @export var CharMesh: MeshInstance3D
 @export var	Anim: AnimationPlayer
+@export var Listen: bool = false
 var pausemenu_on : bool = false
 
 @export var EQUIPPED_ITEM: Node3D
@@ -35,6 +36,9 @@ func _physics_process(delta: float) -> void:
 		return
 
 	if pausemenu_on:
+		return
+		
+	if Listen:
 		return
 		
 #region movement
